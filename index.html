@@ -5,9 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="description" content="《金匮要略》习题集章节题库：A1、B、X 型选择题与病例分析，分章节刷题、错题本与自由组卷模拟考试。">
 <title>金匮要略 · 章节刷题</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b34835'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='34' font-family='serif' fill='%23fff6e6'%3E伤%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://miaoda.feishu.cn">
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
 <style>
+
 :root{
   --paper:#f5f0e5;
   --paper-deep:#ece4d5;
@@ -731,6 +733,44 @@ body.modal-open{overflow:hidden}
 .summary-review{margin-top:20px;text-align:left}
 .summary-review h3{font-family:var(--serif);font-size:17px;margin:0 0 10px;display:flex;align-items:center;gap:7px}
 
+/* ===== Daily announcement ===== */
+body.announce-open{overflow:hidden}
+.announce-backdrop{
+  position:fixed;inset:0;z-index:190;display:flex;align-items:center;justify-content:center;padding:20px;
+  background:radial-gradient(circle at 50% 32%,rgba(31,81,68,.22),transparent 56%),rgba(10,24,20,.68);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:fadeIn .2s ease;
+}
+.announce-card{
+  position:relative;width:min(470px,100%);max-height:calc(100vh - 36px);max-height:calc(100dvh - 36px);overflow-y:auto;
+  padding:28px 27px 20px;border-radius:24px;border:1px solid rgba(255,255,255,.6);text-align:center;
+  background:linear-gradient(180deg,#fffdf8 0%,#fbf5e9 100%);
+  box-shadow:0 30px 90px rgba(4,18,13,.38);animation:popIn .22s ease;
+}
+.announce-card::before{
+  content:"";position:absolute;inset:8px;border:1px solid rgba(181,138,75,.22);border-radius:18px;pointer-events:none;
+}
+.announce-card>*{position:relative;z-index:1}
+.announce-seal{
+  width:52px;height:52px;margin:2px auto 12px;border-radius:14px;display:grid;place-items:center;
+  font-family:var(--serif);font-weight:900;font-size:24px;color:#fff6e4;
+  background:linear-gradient(145deg,#c15844,#9f3e2d);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 8px 18px rgba(159,62,45,.24);
+}
+.announce-eyebrow{font-size:10.5px;letter-spacing:2.6px;color:var(--gold);font-weight:700;margin-bottom:4px}
+.announce-title{font-family:var(--serif);font-size:28px;letter-spacing:5px;line-height:1.3;margin:0 0 16px;color:var(--ink)}
+.announce-body{font-size:14.5px;line-height:1.95;color:var(--ink-2);text-align:left}
+.announce-body p{margin:0}
+.announce-wechat{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  margin:12px 0;padding:12px 14px;border-radius:15px;background:#f5efe1;border:1px dashed #d8c6a6;
+}
+.announce-wechat-label{font-size:11.5px;font-weight:700;color:#8a7a62;letter-spacing:1px;flex:none}
+.announce-wechat-num{font-family:var(--serif);font-size:22px;font-weight:700;letter-spacing:1.5px;line-height:1.2;color:var(--pine);user-select:all;-webkit-user-select:all;margin-right:auto}
+.announce-copy{flex:none;height:34px;font-size:12px}
+.announce-actions{margin-top:20px}
+.announce-actions .btn-block{width:100%}
+.announce-foot{margin:10px 0 0;font-size:11px;color:var(--faint);letter-spacing:.2px}
+
 /* ===== Modal & toast ===== */
 .modal-backdrop{
   position:fixed;inset:0;z-index:130;display:flex;align-items:center;justify-content:center;padding:18px;
@@ -741,6 +781,7 @@ body.modal-open{overflow:hidden}
   border-radius:22px;padding:22px 23px 21px;box-shadow:0 30px 80px rgba(8,22,17,.32);animation:popIn .18s ease;
 }
 .modal.modal-wide{width:min(690px,100%)}
+.modal.modal-xwide{width:min(880px,100%)}
 .modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:17px}
 .modal-head h3{font-family:var(--serif);font-size:21px;line-height:1.4;margin:3px 0 0}
 .modal-head p{font-size:12.5px;color:var(--muted);margin:6px 0 0;line-height:1.65}
@@ -968,6 +1009,13 @@ label.btn{display:inline-flex}
   .sheet-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
   .modal{padding:19px 16px 17px;border-radius:19px}
   .modal-head h3{font-size:19px}
+  .announce-backdrop{padding:14px}
+  .announce-card{padding:24px 19px 17px;border-radius:21px}
+  .announce-title{font-size:25px;margin-bottom:13px}
+  .announce-body{font-size:14px;line-height:1.85}
+  .announce-wechat{padding:11px 12px;margin:10px 0}
+  .announce-wechat-num{font-size:20px}
+  .announce-actions{margin-top:17px}
   .setup-types{grid-template-columns:minmax(0,1fr)}
   .setup-row{grid-template-columns:minmax(0,1fr);gap:11px}
   .data-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -1019,6 +1067,259 @@ label.btn{display:inline-flex}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 }
+
+/* ===== Home notice ===== */
+.home-notice{
+  display:flex;align-items:center;gap:13px;padding:12px 16px;margin-bottom:16px;
+  border-radius:16px;border:1px solid #edd3c8;background:linear-gradient(135deg,#fff9f4,#fdf1ea);
+  box-shadow:0 4px 14px rgba(179,72,53,.06);
+}
+.home-notice-seal{
+  width:38px;height:38px;border-radius:11px;flex:none;display:grid;place-items:center;
+  background:linear-gradient(145deg,#c15844,#9f3e2d);color:#fff6e4;
+  font-family:var(--serif);font-weight:900;font-size:17px;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 5px 12px rgba(159,62,45,.18);
+}
+.home-notice-main{min-width:0;flex:1}
+.home-notice-title{display:flex;align-items:center;gap:8px;font-family:var(--serif);font-weight:700;font-size:14px;color:#8e3427;line-height:1.4}
+.home-notice-title small{font-family:var(--sans);font-weight:600;font-size:10px;color:#b07865;letter-spacing:1px}
+.home-notice-text{font-size:12.5px;line-height:1.65;color:#6e564c;margin:2px 0 0}
+.home-notice-wx{font-family:var(--serif);font-weight:700;font-size:14.5px;color:var(--cinnabar-deep);letter-spacing:.5px;white-space:nowrap}
+.home-notice-copy{flex:none}
+.home-notice-answer{border-color:#c6dbd0;background:linear-gradient(135deg,#f4faf7,#eaf4ee);box-shadow:0 4px 14px rgba(43,117,97,.07)}
+.home-notice-answer .home-notice-seal{background:linear-gradient(145deg,#2e7a65,#205b4b);color:#f3fbf6;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 5px 12px rgba(32,91,75,.18)}
+.home-notice-answer .home-notice-title{color:#1f5d4c}
+.home-notice-answer .home-notice-title small{color:#5d907f}
+.home-notice-answer .home-notice-text{color:#375a4e}
+.home-notice-strong{font-weight:700;color:#205b4b}
+
+/* ===== Activation & trial ===== */
+.trial-banner{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 18px;margin-bottom:18px;
+  border-radius:16px;background:linear-gradient(135deg,#fbf3e3,#f7ecd8);border:1px solid #e8d6b5;color:#6f562d;
+  box-shadow:0 4px 14px rgba(181,138,75,.08);
+}
+.tb-left{display:flex;align-items:center;gap:12px;min-width:0}
+.tb-icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#fffaf0;border:1px solid #ecd9bb;color:#a77a37;flex:none}
+.tb-icon svg{width:19px;height:19px}
+.tb-left b{display:block;font-size:13.5px;color:#5e4a29;line-height:1.5}
+.tb-left span{display:block;font-size:12px;line-height:1.6;color:#8a7048}
+.tb-actions{flex:none}
+.access-chip{
+  display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 11px;border-radius:99px;flex:none;
+  border:1px solid #e1c791;background:#fbf2e0;color:#8a5d2f;font-size:12px;font-weight:700;
+  transition:background .15s,border-color .15s,color .15s;
+}
+.access-chip:hover{background:#fff6e5;border-color:#d4b77e;color:#6f4b22}
+.access-chip.on{background:#eef6f1;border-color:#b9d6c5;color:var(--pine)}
+.access-chip.on:hover{background:#f6fbf8;border-color:#9dc3b1}
+.access-chip svg{width:15px;height:15px;flex:none}
+.access-chip .ac-label{white-space:nowrap}
+.side-chapter.locked{opacity:.64}
+.sc-lock{display:inline-flex;align-items:center;justify-content:flex-end}
+.sc-lock svg{width:13px;height:13px}
+.manage-btn.access-manage-btn{color:#f4dfb8;background:rgba(216,187,133,.12);border:1px solid rgba(216,187,133,.22)}
+.manage-btn.access-manage-btn:hover{background:rgba(216,187,133,.2);color:#fff8ea}
+.manage-btn.access-manage-btn.active{color:#c8ead8;background:rgba(116,177,147,.12);border-color:rgba(116,177,147,.24)}
+.home-chapter.locked{opacity:.68}
+.home-chapter.locked:hover{background:#f7f1e5}
+.hc-title .hc-lock-tag{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:600;color:#9a6f37;background:#f9edd7;border:1px solid #ead9bd;border-radius:99px;padding:1px 7px;white-space:nowrap}
+.hc-lock-tag svg{width:11px;height:11px}
+.hc-percent-lock b{display:flex;justify-content:flex-end;color:#a48250}
+.hc-percent-lock b svg{width:15px;height:15px}
+.chapter-card.locked{background:#f9f5ec;border-style:dashed}
+.chapter-card.locked:hover{transform:none;box-shadow:var(--shadow-sm);border-color:var(--line)}
+.chapter-card.locked h3,.chapter-card.locked .chips,.chapter-card.locked .cc-progress{opacity:.72}
+.chapter-card.locked .cc-top{padding-right:76px}
+.cc-lock-ribbon{position:absolute;top:15px;right:16px;z-index:1;display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#8a5d2f;background:#fbefd9;border:1px solid #ead5b1;border-radius:99px;padding:4px 9px;white-space:nowrap}
+.cc-lock-ribbon svg{width:12px;height:12px}
+.pick-chip.locked{opacity:.62;cursor:not-allowed;background:#f7f2e8;border-style:dashed}
+.pick-chip.locked:hover{border-color:var(--line-strong)}
+.pick-chip.locked .pk-box{background:#f1e8d8;border-color:#d8c8ae;color:#a18254}
+.pick-chip.locked .pk-box svg{width:11px;height:11px}
+.pk-lock{font-size:10px;color:#a07a46;font-weight:600;margin-left:auto}
+.access-card{margin-bottom:14px;padding:13px 14px;border:1px solid #e8d7b8;border-radius:14px;background:#fbf4e6}
+.access-card.on{background:#eef6f1;border-color:#c4dccf}
+.access-top{display:flex;align-items:flex-start;gap:10px}
+.access-icon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#fffaf0;color:#a77a37;flex:none}
+.access-card.on .access-icon{background:#e3f1e9;color:var(--pine)}
+.access-icon svg{width:17px;height:17px}
+.access-top b{display:block;font-size:13px;color:var(--ink);line-height:1.45}
+.access-top span{display:block;font-size:11.5px;color:var(--muted);line-height:1.6;margin-top:2px}
+.access-card .btn{margin-top:10px}
+.access-hero{display:flex;align-items:center;gap:12px;padding:14px 15px;border-radius:14px;background:#fbf1e3;border:1px solid #ecd7b8;margin-bottom:15px}
+.access-hero.on{background:#edf7f1;border-color:#c8e4d4}
+.access-hero>svg{width:34px;height:34px;padding:7px;border-radius:10px;background:#fffaf0;color:#a77a37;flex:none}
+.access-hero.on>svg{background:#e3f1e9;color:var(--pine)}
+.access-hero b{display:block;font-size:14px;color:var(--ink);line-height:1.5}
+.access-hero span{display:block;font-size:12px;color:var(--muted);line-height:1.6;margin-top:2px}
+.locked-panel{max-width:660px;margin:34px auto;padding:44px 28px;text-align:center;background:linear-gradient(180deg,#fffdf8,#fbf6ec)}
+.locked-icon{width:64px;height:64px;border-radius:20px;margin:0 auto 16px;display:grid;place-items:center;background:#fbefd9;color:#a77a37;border:1px solid #ecd8b8}
+.locked-icon svg{width:29px;height:29px}
+.locked-panel h2{font-family:var(--serif);font-size:24px;line-height:1.4;margin:8px 0 9px}
+.locked-panel p{max-width:500px;margin:0 auto;color:var(--muted);font-size:13.5px;line-height:1.8}
+.locked-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px}
+@media (max-width:760px){
+  .home-notice{flex-wrap:wrap;align-items:flex-start;gap:10px;padding:12px 13px;margin-bottom:14px}
+  .home-notice-copy{width:100%;justify-content:center}
+  .trial-banner{flex-direction:column;align-items:flex-start;gap:11px;padding:13px 14px}
+  .tb-actions{width:100%}
+  .tb-actions .btn{width:100%}
+  .locked-panel{margin:16px auto;padding:30px 18px}
+  .locked-actions .btn{flex:1}
+  .cc-actions{gap:8px;flex-wrap:wrap}
+}
+@media (max-width:430px){
+  .access-chip{height:34px;padding:0 8px;gap:4px}
+  .access-chip .ac-label{font-size:10.5px}
+  .account-chip{max-width:86px}
+  .top-title{font-size:16px}
+}
+
+/* ===== Admin codes modal ===== */
+.admin-rule{display:flex;align-items:flex-start;gap:8px;padding:11px 13px;border-radius:12px;background:#f7f2e8;border:1px solid #e7dcc8;color:#71654f;font-size:12px;line-height:1.65;margin-bottom:15px}
+.admin-rule svg{width:15px;height:15px;flex:none;margin-top:2px;color:var(--gold)}
+.admin-gen-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:11px}
+.admin-actions{display:flex;gap:9px;flex-wrap:wrap}
+.admin-actions .btn{flex:1}
+.admin-result{margin-top:15px}
+.admin-result:empty{margin-top:0}
+.admin-result-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;font-size:12.5px;color:var(--ink-2)}
+.admin-result-head b{font-size:13px}
+.admin-code-list{display:flex;flex-direction:column;gap:7px;max-height:300px;overflow:auto;padding-right:2px}
+.admin-code-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 11px;border:1px solid var(--line);border-radius:11px;background:#fffdf8}
+.admin-code-row code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;font-weight:700;letter-spacing:.4px;color:var(--pine);white-space:nowrap;user-select:all}
+.admin-code-meta{font-size:11px;color:var(--muted);text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.admin-empty{display:flex;align-items:center;gap:8px;padding:14px;border:1px dashed var(--line-strong);border-radius:12px;color:var(--muted);font-size:12.5px}
+.admin-empty svg{width:15px;height:15px;flex:none;color:var(--gold)}
+@media (max-width:430px){
+  .admin-gen-row{grid-template-columns:minmax(0,1fr)}
+  .admin-code-row{flex-direction:column;align-items:flex-start;gap:2px}
+  .admin-code-meta{text-align:left}
+}
+
+/* ===== Admin users data ===== */
+.admin-topline{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:9px;font-size:11.5px;color:var(--muted)}
+.admin-stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:4px}
+.admin-stat-card{padding:11px 12px;border-radius:13px;background:linear-gradient(180deg,#fbf7ef,#f6efe2);border:1px solid #e8decc;min-width:0}
+.admin-stat-card b{display:block;font-family:var(--serif);font-size:22px;line-height:1.25;color:var(--ink)}
+.admin-stat-card span{display:block;font-size:11.5px;color:var(--ink-2);margin-top:1px}
+.admin-stat-card small{display:block;font-size:10.5px;color:var(--muted);margin-top:3px;line-height:1.5}
+.admin-panel{margin-top:14px;padding-top:13px;border-top:1px dashed #e1d7c6}
+.admin-panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;margin-bottom:9px}
+.admin-panel-head h4{font-family:var(--serif);font-size:15.5px;line-height:1.45;margin:0;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.admin-panel-head h4>svg{width:16px;height:16px;color:var(--gold);flex:none}
+.admin-sub{font-size:10.8px;color:var(--muted);line-height:1.6;max-width:480px}
+.admin-count{font-family:var(--sans);font-size:11px;font-weight:500;color:var(--muted)}
+.admin-chapters{display:flex;flex-direction:column;gap:8px}
+.admin-chapter-row{display:grid;grid-template-columns:106px minmax(0,1fr) 86px;align-items:center;gap:10px}
+.admin-chapter-name{min-width:0;line-height:1.3}
+.admin-chapter-name b{display:block;font-size:11.5px;color:var(--ink)}
+.admin-chapter-name span{display:block;font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.admin-bar{height:7px;border-radius:99px;background:#eee5d5;overflow:hidden}
+.admin-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--jade),var(--pine));min-width:0}
+.admin-chapter-val{text-align:right;line-height:1.3;white-space:nowrap}
+.admin-chapter-val b{display:block;font-family:var(--serif);font-size:14px;color:var(--pine)}
+.admin-chapter-val span{display:block;font-size:10px;color:var(--muted)}
+.admin-user-tools{display:flex;align-items:center;gap:6px;flex:1 1 230px;justify-content:flex-end;min-width:0}
+.admin-search{height:32px;flex:1 1 160px;max-width:240px;min-width:0;padding:0 10px;border:1px solid #e1d7c6;border-radius:10px;background:#fffdf8;font-size:12px;color:var(--ink)}
+.admin-search::placeholder{color:var(--faint)}
+.admin-filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px}
+.admin-filter-chip{padding:5px 10px;border-radius:99px;border:1px solid #e1d7c6;background:#fffdf8;font-size:11px;color:#6c726b;white-space:nowrap}
+.admin-filter-chip:hover{border-color:#b9cbbf}
+.admin-filter-chip.active{border-color:#85aa9b;background:#edf5f1;color:var(--pine);font-weight:700}
+.admin-user-list{display:flex;flex-direction:column;gap:7px;max-height:350px;overflow:auto;padding-right:3px}
+.admin-user-row{display:flex;align-items:center;gap:9px 12px;flex-wrap:wrap;padding:10px 11px;border:1px solid var(--line);border-radius:12px;background:#fffdf8}
+.admin-user-main{flex:1 1 250px;min-width:0}
+.admin-user-line{display:flex;align-items:center;gap:5px 6px;flex-wrap:wrap}
+.admin-user-email{font-size:12.5px;color:var(--ink);word-break:break-all;line-height:1.45}
+.admin-user-line .chip{padding:2px 8px;font-size:10.5px}
+.admin-user-meta{font-size:10.6px;color:var(--muted);margin-top:3px;line-height:1.55}
+.admin-user-nums{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:10.8px;color:var(--muted);white-space:nowrap}
+.admin-user-nums b{color:var(--ink);font-weight:700}
+.admin-user-row>.btn{flex:none}
+.admin-back-btn{margin-bottom:11px}
+.admin-detail-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.admin-detail-head h4{font-family:var(--serif);font-size:18px;line-height:1.45;margin:0 0 5px;word-break:break-all}
+.admin-detail-tags{display:flex;gap:5px;flex-wrap:wrap}
+.admin-detail-tags .chip{padding:2px 8px;font-size:10.5px}
+.admin-detail-meta{font-size:11px;color:var(--muted);line-height:1.85;margin:7px 0 12px;word-break:break-word}
+.admin-detail-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10.5px;background:#f3ecdf;border:1px solid #e5d9c4;padding:1px 6px;border-radius:6px;color:var(--pine);white-space:nowrap;user-select:all}
+.admin-wrong-list{display:flex;flex-direction:column;gap:7px;max-height:330px;overflow:auto;padding-right:3px}
+.admin-wrong-row{padding:9px 11px;border:1px solid var(--line);border-radius:11px;background:#fffdf8}
+.admin-wrong-top{display:flex;align-items:center;gap:5px 6px;flex-wrap:wrap;font-size:10.5px;color:var(--muted)}
+.admin-wrong-top .chip{padding:2px 7px;font-size:10px}
+.admin-wrong-count{margin-left:auto;white-space:nowrap}
+.admin-wrong-prompt{font-size:12.5px;color:var(--ink);line-height:1.65;margin:5px 0 3px}
+.admin-wrong-answer{font-size:11.5px;color:var(--ink-2);line-height:1.6}
+.admin-wrong-answer b{color:var(--pine)}
+.admin-more-note{font-size:10.5px;color:var(--muted);text-align:center;padding:3px 0}
+.admin-details{margin-top:9px}
+.admin-details summary{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;list-style:none;padding:8px 10px;border:1px dashed var(--line-strong);border-radius:10px;font-size:11.5px;color:var(--ink-2);background:#fbf7ef}
+.admin-details summary::-webkit-details-marker{display:none}
+.admin-details summary svg{width:14px;height:14px;color:var(--muted);transition:transform .15s}
+.admin-details[open] summary svg{transform:rotate(180deg)}
+.admin-exam-list{display:flex;flex-direction:column;gap:6px}
+.admin-exam-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 11px;border:1px solid var(--line);border-radius:11px;background:#fffdf8}
+.admin-exam-main{min-width:0;line-height:1.45}
+.admin-exam-main b{display:block;font-size:12px;color:var(--ink)}
+.admin-exam-main span{display:block;font-size:10.6px;color:var(--muted);margin-top:2px}
+.admin-exam-score{font-family:var(--serif);font-size:15px;font-weight:700;color:var(--pine);white-space:nowrap}
+.admin-loading{display:flex;align-items:center;justify-content:center;gap:8px;padding:28px 0;color:var(--muted);font-size:12.5px}
+.admin-loading svg{width:16px;height:16px}
+@media (max-width:700px){
+  .admin-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .admin-user-tools{justify-content:flex-start}
+  .admin-search{max-width:none}
+  .admin-chapter-row{grid-template-columns:78px minmax(0,1fr) 74px;gap:8px}
+  .admin-user-list{max-height:300px}
+  .admin-wrong-list{max-height:290px}
+}
+@media (max-width:430px){
+  .admin-stat-card b{font-size:20px}
+  .admin-user-nums{gap:8px}
+  .admin-detail-head h4{font-size:16px}
+  .admin-modal-pad{padding-left:14px;padding-right:14px}
+}
+
+/* ===== My answer override ===== */
+.my-ans-btn{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border-radius:8px;border:1px solid #e1d7c6;background:#fffdf8;color:#746a59;font-size:11px;font-weight:600;white-space:nowrap;line-height:1.2}
+.my-ans-btn svg{width:12px;height:12px}
+.my-ans-btn:hover{border-color:#85aa9b;background:#edf5f1;color:var(--pine)}
+.my-ans-btn.on{border-color:#9cc0ad;background:#edf5f1;color:var(--pine)}
+.fb-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:7px}
+.fb-ans-btn{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;color:inherit;opacity:.85;text-decoration:underline;text-underline-offset:3px}
+.fb-ans-btn:hover{opacity:1}
+.fb-ans-btn svg{width:12px;height:12px}
+.my-ans-chip{display:inline-flex;align-items:center;padding:1px 6px;border-radius:5px;background:#e7f1ec;color:#2b6e57;font-size:10px;font-weight:700;line-height:1.55;white-space:nowrap}
+.wc-ans-edit{display:inline-flex;align-items:center;gap:3px;margin-left:2px;font-size:11px;font-weight:600;color:var(--pine)}
+.wc-ans-edit svg{width:11px;height:11px}
+.review-ans-edit{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:600;color:var(--pine)}
+.review-ans-edit svg{width:11px;height:11px}
+.my-ans-q{padding:11px 12px;border:1px solid #e8dece;border-radius:12px;background:#fbf7ef;margin-bottom:12px}
+.my-ans-qmeta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-bottom:5px}
+.my-ans-prompt{font-size:13px;line-height:1.7;color:var(--ink);max-height:112px;overflow:auto;white-space:pre-line}
+.my-ans-label{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-bottom:7px}
+.my-ans-label span:last-child{color:var(--pine);font-weight:600}
+.my-ans-options{display:flex;flex-direction:column;gap:7px}
+.my-ans-opt{display:flex;align-items:flex-start;gap:9px;width:100%;padding:9px 10px;text-align:left;border:1.5px solid #e8e0d2;border-radius:11px;background:#fffdf9;color:var(--ink);font-size:12.5px;line-height:1.55;transition:border-color .15s,background .15s}
+.my-ans-opt:hover{border-color:#a8bfb3;background:#fcfaf4}
+.my-ans-opt .letter{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;border:1.5px solid #d8cebb;background:#fff;color:#6c726b;font-size:11px;font-weight:700}
+.my-ans-opt .my-ans-opt-text{flex:1;min-width:0;overflow-wrap:anywhere}
+.my-ans-opt .my-ans-opt-mark{flex:none;width:18px;height:18px;display:grid;place-items:center;color:transparent}
+.my-ans-opt .my-ans-opt-mark svg{width:15px;height:15px}
+.my-ans-opt.on{border-color:#7ca898;background:#eff5f2}
+.my-ans-opt.on .letter{background:var(--pine);border-color:var(--pine);color:#fff}
+.my-ans-opt.on .my-ans-opt-mark{color:#2b7561}
+.my-ans-actions{margin-top:15px}
+.my-ans-reset{margin-right:auto}
+@media (max-width:700px){
+  .q-top .my-ans-btn{margin-left:auto}
+  .my-ans-options{max-height:42vh;overflow:auto}
+  .my-ans-actions .btn{flex:1}
+  .my-ans-reset{margin-right:0}
+}
+
 </style>
 </head>
 <body>
@@ -1035,8 +1336,10 @@ label.btn{display:inline-flex}
   </main>
 </div>
 <div id="modalRoot"></div>
+<div id="announcementRoot"></div>
 <div id="toastRoot" class="toast-root" aria-live="polite" aria-atomic="false"></div>
 <script>
+
 /* ============================================================
    金匮要略 · 章节刷题  —  single-file app logic
    ============================================================ */
@@ -1071,10 +1374,72 @@ function trunc(s, n){ s = String(s || ''); return s.length > n ? s.slice(0, n).t
 function clamp(n, a, b){ return Math.max(a, Math.min(b, n)); }
 function sum(arr, f){ return arr.reduce((s, x) => s + (f ? f(x) : x), 0); }
 function ansStr(a){ return Array.isArray(a) ? a.join('、') : String(a == null ? '' : a); }
-function isCorrect(q, selected){
-  const sel = Array.isArray(selected) ? [...selected].sort() : [];
-  if (q.type === 'X') { const key = [...q.answer].sort(); return sel.length === key.length && sel.every((x, i) => x === key[i]); }
-  return sel.length === 1 && sel[0] === q.answer;
+function answerKeyList(a){
+  if (Array.isArray(a)) return [...new Set(a.filter(Boolean))].sort();
+  return [...new Set(String(a == null ? '' : a).split('').filter(Boolean))].sort();
+}
+function answersEqual(a, b){
+  const x = answerKeyList(a), y = answerKeyList(b);
+  return x.length === y.length && x.every((v, i) => v === y[i]);
+}
+function normalizeCustomAnswer(q, answer){
+  if (!q || q.type === 'CASE' || !q.options) return null;
+  const keys = Object.keys(q.options);
+  if (q.type === 'X') {
+    const arr = Array.isArray(answer) ? answer : [...String(answer == null ? '' : answer)];
+    const picked = [...new Set(arr.filter(k => keys.includes(k)))].sort();
+    return picked.length ? picked : null;
+  }
+  return typeof answer === 'string' && keys.includes(answer) ? answer : null;
+}
+function normalizeCustomAnswers(src){
+  const out = {};
+  if (!src || typeof src !== 'object' || Array.isArray(src)) return out;
+  Object.keys(src).forEach(id => {
+    const q = QMAP[id];
+    if (!q || q.type === 'CASE') return;
+    const e = src[id];
+    if (!e || typeof e !== 'object' || !Object.prototype.hasOwnProperty.call(e, 'answer')) return;
+    const at = Number(e.updatedAt || e.at || 0) || 0;
+    const ans = normalizeCustomAnswer(q, e.answer);
+    out[id] = { answer: ans === null ? null : ans, updatedAt: at };
+  });
+  return out;
+}
+function customAnswerOf(qid){
+  const q = QMAP[qid];
+  if (!q || q.type === 'CASE' || !store || !store.customAnswers) return null;
+  const e = store.customAnswers[qid];
+  if (!e || typeof e !== 'object') return null;
+  return normalizeCustomAnswer(q, e.answer);
+}
+function effectiveAnswerWith(q, customMap){
+  if (!q || q.type === 'CASE') return q ? q.answer : '';
+  const e = customMap && customMap[q.id];
+  const custom = e && typeof e === 'object' ? normalizeCustomAnswer(q, e.answer) : null;
+  return custom === null ? q.answer : custom;
+}
+function effectiveAnswer(q){ return effectiveAnswerWith(q, store && store.customAnswers); }
+function hasCustomAnswer(q){
+  if (!q || q.type === 'CASE') return false;
+  return customAnswerOf(q.id) !== null;
+}
+function isCorrectWithCustom(q, selected, customMap){
+  if (!q || q.type === 'CASE') return false;
+  const key = answerKeyList(effectiveAnswerWith(q, customMap));
+  const sel = answerKeyList(Array.isArray(selected) ? selected : []);
+  return sel.length === key.length && sel.every((x, i) => x === key[i]);
+}
+function isCorrect(q, selected){ return isCorrectWithCustom(q, selected, store && store.customAnswers); }
+function reconcilePracticeAnswers(st){
+  const s = st && st.activePractice;
+  if (!s || s.finished || !s.answers || typeof s.answers !== 'object') return;
+  Object.keys(s.answers).forEach(id => {
+    const q = QMAP[id], res = s.answers[id];
+    if (!q || q.type === 'CASE' || !res || typeof res !== 'object' || !Array.isArray(res.selected)) return;
+    const next = isCorrectWithCustom(q, res.selected, st.customAnswers);
+    if (res.correct !== next) res.correct = next;
+  });
 }
 function shuffle(arr){
   const a = [...arr];
@@ -1143,7 +1508,11 @@ const ICONS = {
   user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6.5 8-6.5s8 2.5 8 6.5"/>',
   cloud:'<path d="M7 18h10a4 4 0 0 0 .8-7.9A6 6 0 0 0 6.3 9.2 4.5 4.5 0 0 0 7 18z"/>',
   sync:'<path d="M20 12a8 8 0 0 0-14-5"/><path d="M4 4v4h4"/><path d="M4 12a8 8 0 0 0 14 5"/><path d="M20 20v-4h-4"/>',
-  logout:'<path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/><path d="M14 8l4 4-4 4"/><path d="M18 12H9"/>'
+  lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  unlock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-1.8"/>',
+  key:'<circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l2 2M14 9l2 2"/>',
+  logout:'<path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/><path d="M14 8l4 4-4 4"/><path d="M18 12H9"/>',
+  edit:'<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>'
 };
 function ic(name, cls){
   const body = ICONS[name] || ICONS.info;
@@ -1155,7 +1524,7 @@ function ic(name, cls){
    ============================================================ */
 const STORE_KEY = 'jinkui_quiz_v1';
 function blankStore(){
-  return { stats:{}, wrong:{}, daily:{}, exams:[], activePractice:null, activeExam:null, removed:{ practice:0, exam:0 } };
+  return { stats:{}, wrong:{}, daily:{}, exams:[], customAnswers:{}, activePractice:null, activeExam:null, removed:{ practice:0, exam:0 } };
 }
 function touchRemoved(kind){
   if (!store.removed || typeof store.removed !== 'object') store.removed = { practice:0, exam:0 };
@@ -1177,6 +1546,8 @@ function loadStore(){
     s.wrong = s.wrong && typeof s.wrong === 'object' ? s.wrong : {};
     s.daily = s.daily && typeof s.daily === 'object' ? s.daily : {};
     s.exams = Array.isArray(s.exams) ? s.exams : [];
+    s.customAnswers = normalizeCustomAnswers(s.customAnswers);
+    reconcilePracticeAnswers(s);
     return s;
   } catch (e) { return blankStore(); }
 }
@@ -1218,6 +1589,37 @@ function loadAuth(){
   } catch (e) { return null; }
 }
 let auth = loadAuth();
+const ACCESS_KEY = 'jinkui_quiz_access_v1';
+const FREE_CHAPTER_ID = 'ch1';
+function blankAccess(){ return { userId:'', activated:false, activatedAt:null, codeTail:'', checkedAt:0 }; }
+function loadAccess(){
+  try {
+    const a = JSON.parse(localStorage.getItem(ACCESS_KEY) || 'null');
+    if (a && a.userId && typeof a.activated === 'boolean') return Object.assign(blankAccess(), a);
+  } catch (e) {}
+  return blankAccess();
+}
+function saveAccess(a){
+  access = Object.assign(blankAccess(), a || {});
+  try { localStorage.setItem(ACCESS_KEY, JSON.stringify(access)); } catch (e) {}
+}
+function clearAccess(){
+  access = blankAccess();
+  try { localStorage.removeItem(ACCESS_KEY); } catch (e) {}
+}
+let access = loadAccess();
+let accessBusy = false;
+let accessError = '';
+let adminBusy = false;
+let adminKeyCache = '';
+let adminResultCodes = [];
+let adminUsersState = { stage:'gate', loading:false, error:'', summary:null, users:[], query:'', filter:'all', detail:null, detailUserId:'', detailError:'' };
+function isActivated(){ return !!(auth && auth.user && access && access.userId === auth.user.id && access.activated); }
+function canAccessChapter(chId){ return isActivated() || chId === FREE_CHAPTER_ID; }
+function canAccessQid(qid){ const q = QMAP[qid]; return !!q && (isActivated() || q.ch === 1); }
+function canAccessQids(ids){ return Array.isArray(ids) && ids.length > 0 && ids.every(canAccessQid); }
+function activePracticeAccessible(){ const s = store.activePractice; return !!(s && canAccessQids(s.qids)); }
+function activeExamAccessible(){ const e = store.activeExam; return !!(e && canAccessQids(e.qids)); }
 let sync = { status: auth ? 'idle' : 'off', lastSyncAt: 0, error: '', notice: '', queued: null, running: null, timer: null, pollTimer: null, authMode: 'login', authBusy: false };
 let cloudBooted = false;
 let cloudListenersBound = false;
@@ -1252,12 +1654,15 @@ function normalizeStore(data){
   let exams = Array.isArray(src.exams) ? src.exams.filter(e => e && e.id && Array.isArray(e.items)) : [];
   exams = exams.sort((a, b) => (b.date || 0) - (a.date || 0)).slice(0, 10);
   const validSession = x => !!(x && Array.isArray(x.qids) && x.qids.length && x.qids.every(id => QMAP[id]));
-  return {
+  const out = {
     stats, wrong, daily, exams,
+    customAnswers: normalizeCustomAnswers(src.customAnswers),
     activePractice: validSession(src.activePractice) ? src.activePractice : null,
     activeExam: validSession(src.activeExam) ? src.activeExam : null,
     removed: normalizeRemoved(src.removed)
   };
+  reconcilePracticeAnswers(out);
+  return out;
 }
 function persistLocalOnly(s){
   store = s;
@@ -1311,6 +1716,26 @@ function mergeDaily(a, b){
     if (ty > tx) out[k] = cloneData(y);
     else if (tx > ty) out[k] = cloneData(x);
     else out[k] = cloneData((y.attempts || 0) > (x.attempts || 0) ? y : x);
+  });
+  return out;
+}
+function mergeCustomAnswers(a, b){
+  const out = {};
+  const keys = new Set([...Object.keys(a || {}), ...Object.keys(b || {})]);
+  keys.forEach(id => {
+    if (!QMAP[id]) return;
+    const x = a && a[id], y = b && b[id];
+    if (!x && !y) return;
+    let pick;
+    if (!x) pick = y;
+    else if (!y) pick = x;
+    else {
+      const tx = Number(x.updatedAt) || 0, ty = Number(y.updatedAt) || 0;
+      if (ty > tx) pick = y;
+      else if (tx > ty) pick = x;
+      else pick = stableStringify(x) >= stableStringify(y) ? x : y;
+    }
+    if (pick && typeof pick === 'object' && Object.prototype.hasOwnProperty.call(pick, 'answer')) out[id] = cloneData(pick);
   });
   return out;
 }
@@ -1416,15 +1841,18 @@ function mergeStores(cloudData, localData){
   if (activePractice && removed.practice && sessionStamp(activePractice) <= removed.practice) activePractice = null;
   let activeExam = mergeSession(a.activeExam, b.activeExam);
   if (activeExam && removed.exam && sessionStamp(activeExam) <= removed.exam) activeExam = null;
-  return {
+  const out = {
     stats: mergeStats(a.stats, b.stats),
     wrong: mergeWrong(a.wrong, b.wrong),
     daily: mergeDaily(a.daily, b.daily),
     exams: mergeExams(a.exams, b.exams),
+    customAnswers: mergeCustomAnswers(a.customAnswers, b.customAnswers),
     activePractice,
     activeExam,
     removed
   };
+  reconcilePracticeAnswers(out);
+  return out;
 }
 function friendlyCloudError(e){
   const code = String(e && (e.code || '')).toLowerCase();
@@ -1439,6 +1867,7 @@ function friendlyCloudError(e){
   if (/network|failed to fetch|load failed/.test(all)) return '连接不上云端服务，请检查网络后重试';
   if (/invalid refresh token|refresh_token|jwt expired|token.*expired/.test(all)) return '登录已过期，请重新登录';
   if (/signup.*disabled|signups.*disabled/.test(all)) return '当前暂未开放注册';
+  if (/permission denied|not authorized/.test(all)) return '登录状态已失效，请重新登录';
   return (e && e.message && !/failed|error|http/i.test(e.message)) ? e.message : '操作失败，请稍后再试';
 }
 async function cloudRequest(path, opts){
@@ -1490,6 +1919,8 @@ async function refreshSession(force){
 }
 function expireSession(){
   storeAuth(null);
+  clearAccess(); accessError = ''; accessBusy = false;
+  adminKeyCache = ''; adminResultCodes = []; adminBusy = false;
   try { localStorage.removeItem(CLOUD_META_KEY); } catch (e) {}
   sync.status = 'error';
   sync.error = '登录已过期，请重新登录';
@@ -1636,6 +2067,38 @@ function startCloudPolling(){
     if (!document.hidden && auth && !sync.running && !sync.timer) syncNow({ reason: 'visible' });
   });
 }
+async function refreshAccess(){
+  if (!auth) { clearAccess(); accessError = ''; refreshAccessUI(); return; }
+  const uid = auth.user.id;
+  if (access.userId !== uid) access = Object.assign(blankAccess(), { userId: uid });
+  try {
+    const data = await cloudAuthed('/rest/v1/rpc/jinkui_get_my_access', { method: 'POST', body: {} });
+    if (!auth || auth.user.id !== uid) return;
+    saveAccess({
+      userId: uid,
+      activated: !!(data && data.activated),
+      activatedAt: (data && data.activated_at) || null,
+      codeTail: (data && data.code_tail) || '',
+      checkedAt: Date.now()
+    });
+    accessError = '';
+  } catch (e) {
+    if (e && e.expired) return;
+    accessError = friendlyCloudError(e);
+  }
+  refreshAccessUI();
+}
+function refreshAccessUI(){
+  if (!ui.route) return;
+  if (ui.modalOpen) {
+    if (ui.modalKind === 'account') openAccountModal();
+    else if (ui.modalKind === 'activation') openActivationModal();
+    return;
+  }
+  const y = window.scrollY;
+  render();
+  window.scrollTo(0, y);
+}
 function initCloud(){
   if (cloudBooted) return;
   cloudBooted = true;
@@ -1649,6 +2112,7 @@ function initCloud(){
   }
   try { localStorage.setItem(OWNER_KEY, auth.user.id); } catch (e) {}
   startCloudPolling();
+  refreshAccess();
   syncNow({ reason: 'boot' });
 }
 async function afterAuthSuccess(data){
@@ -1662,12 +2126,14 @@ async function afterAuthSuccess(data){
     try { localStorage.removeItem(CLOUD_META_KEY); } catch (e) {}
   }
   try { localStorage.setItem(OWNER_KEY, a.user.id); } catch (e) {}
+  access = Object.assign(blankAccess(), { userId: a.user.id });
+  accessError = ''; accessBusy = false;
   sync.status = 'syncing'; sync.error = ''; sync.notice = ''; sync.lastSyncAt = 0;
   closeModal();
   ui.authMode = 'login';
   render();
   startCloudPolling();
-  const res = await syncNow({ reason: 'login' });
+  const [res] = await Promise.all([syncNow({ reason: 'login' }), refreshAccess()]);
   if (res && res.ok) toast('已登录，学习进度已同步', 'ok');
   else if (res && res.expired) toast('登录已过期，请重新登录', 'warn');
   else toast('已登录，但同步暂时失败，稍后会自动重试', 'warn');
@@ -1728,11 +2194,17 @@ function openAccountModal(){
   const email = (auth.user && auth.user.email) || '';
   const initial = (email || '我').slice(0, 1).toUpperCase();
   const busy = sync.status === 'syncing';
+  const act = isActivated();
+  const accessCard = '<div class="access-card' + (act ? ' on' : '') + '">' +
+    '<div class="access-top"><span class="access-icon">' + ic(act ? 'unlock' : 'lock') + '</span><div><b>' + (act ? '已激活 · 全部章节可用' : '试用模式 · 仅第 1 章可用') + '</b><span>' + (act ? '这个账号已解锁全部 ' + BANK.meta.total + ' 题与模拟考试。' : '输入激活码后解锁第 2–' + BANK.meta.chapters + ' 章、全题库统一刷题和跨章模拟考试。') + '</span></div></div>' +
+    (!act ? '<button class="btn btn-primary btn-block btn-sm" onclick="closeModal();openActivationModal()">' + ic('key') + '输入激活码</button>' : '') +
+  '</div>';
   openModal(
     '<div class="modal-head"><div><div class="eyebrow">学习账号</div><h3>已登录</h3><p>手机、电脑登录同一账号即可共享学习进度。</p></div>' +
     '<button class="modal-close" onclick="closeModal()" aria-label="关闭">' + ic('close') + '</button></div>' +
     '<div class="account-card"><div class="account-avatar">' + esc(initial) + '</div><div class="account-main"><b>' + esc(email) + '</b>' +
       '<span class="account-status ' + info.cls + '"><span class="sync-dot ' + info.cls + '"></span>' + esc(info.label) + ' · ' + esc(info.detail) + '</span></div></div>' +
+    accessCard +
     '<div class="data-grid"><div class="data-cell"><b>' + ov.done + '</b><span>已练题目</span></div><div class="data-cell"><b>' + ws.active + '</b><span>待巩固错题</span></div><div class="data-cell"><b>' + store.exams.length + '</b><span>考试记录</span></div></div>' +
     '<div class="account-actions">' +
       '<button class="btn btn-soft btn-block"' + (busy ? ' disabled' : '') + ' onclick="manualSync()">' + ic('sync') + (busy ? '正在同步…' : '立即同步') + '</button>' +
@@ -1775,6 +2247,82 @@ async function submitAuth(e){
     setAuthBusy(false);
   }
 }
+function formatActivationInput(inp){
+  if (!inp) return;
+  const raw = String(inp.value || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (raw.startsWith('JK')) {
+    const rest = raw.slice(2, 14);
+    const parts = [];
+    for (let i = 0; i < rest.length; i += 4) parts.push(rest.slice(i, i + 4));
+    inp.value = rest ? 'JK-' + parts.join('-') : 'JK';
+  } else {
+    inp.value = raw.slice(0, 14);
+  }
+}
+function setActivationMsg(text, kind){
+  const el = document.getElementById('activationMsg');
+  if (!el) return;
+  el.textContent = text || '';
+  el.className = 'auth-msg' + (kind ? ' ' + kind : '');
+  el.style.display = text ? '' : 'none';
+}
+function setActivationBusy(busy){
+  const btn = document.getElementById('activationSubmit');
+  if (!btn) return;
+  btn.disabled = !!busy;
+  btn.innerHTML = busy ? '正在验证激活码…' : ic('key') + '立即激活';
+}
+function openActivationModal(){
+  if (!auth) {
+    sync.notice = '登录账号后才能输入激活码；激活后会跟着账号同步到手机和电脑。';
+    ui.authMode = 'login';
+    openAccountModal();
+    return;
+  }
+  const act = isActivated();
+  const email = (auth.user && auth.user.email) || '';
+  const body = act
+    ? '<div class="access-hero on">' + ic('unlock') + '<div><b>账号已激活</b><span>' + esc(email) + ' · 全部 ' + BANK.meta.chapters + ' 章与模拟考试均已解锁。</span></div></div>' +
+      '<button class="btn btn-primary btn-block btn-lg" onclick="closeModal()">开始刷题</button>'
+    : '<div class="access-hero">' + ic('lock') + '<div><b>当前是试用模式</b><span>' + esc(email) + ' · 仅开放第 1 章，激活后解锁全部章节。</span></div></div>' +
+      '<form class="auth-form" onsubmit="submitActivation(event)">' +
+        '<div class="auth-field"><label for="activationCode">激活码</label><input id="activationCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="JK-XXXX-XXXX-XXXX" oninput="formatActivationInput(this)"></div>' +
+        '<div class="auth-hint">激活码不区分大小写，复制粘贴即可；一人一码，激活后与当前账号永久绑定。</div>' +
+        '<div class="auth-msg" id="activationMsg" role="alert" style="display:none"></div>' +
+        '<button type="submit" class="btn btn-primary btn-block btn-lg" id="activationSubmit">' + ic('key') + '立即激活</button>' +
+      '</form>' +
+      '<div class="auth-foot"><span>' + ic('cloud') + ' 激活状态会跟随账号同步，手机和电脑登录同一账号自动生效。</span>' +
+        (accessError ? '<span>' + ic('info') + ' 激活状态检查失败：' + esc(accessError) + '，请检查网络或稍后重试。</span>' : '') + '</div>';
+  openModal(
+    '<div class="modal-head"><div><div class="eyebrow">激活全部章节</div><h3>' + (act ? '已激活' : '输入激活码') + '</h3><p>试用模式可学习第 1 章；激活后解锁其余章节、全题库统一刷题和跨章模拟考试。</p></div>' +
+    '<button class="modal-close" onclick="closeModal()" aria-label="关闭">' + ic('close') + '</button></div>' + body,
+    { kind: 'activation' }
+  );
+  if (!act) setTimeout(() => { const el = document.getElementById('activationCode'); if (el) el.focus(); }, 30);
+}
+async function submitActivation(e){
+  if (e) e.preventDefault();
+  if (accessBusy || !auth) return;
+  const inp = document.getElementById('activationCode');
+  const raw = String((inp && inp.value) || '').trim();
+  if (!raw) { setActivationMsg('请先输入激活码', 'error'); return; }
+  accessBusy = true; setActivationBusy(true); setActivationMsg('');
+  try {
+    const data = await cloudAuthed('/rest/v1/rpc/jinkui_redeem_activation_code', { method: 'POST', body: { p_code: raw } });
+    if (!auth) return;
+    saveAccess({ userId: auth.user.id, activated: true, activatedAt: (data && data.activated_at) || new Date().toISOString(), codeTail: '', checkedAt: Date.now() });
+    accessError = '';
+    closeModal();
+    render();
+    toast(data && data.already ? '这个账号已经激活过了，全部章节已解锁' : '激活成功，全部章节已解锁', 'ok');
+    refreshAccess();
+  } catch (err) {
+    if (err && err.expired) return;
+    setActivationMsg(friendlyCloudError(err), 'error');
+  } finally {
+    accessBusy = false; setActivationBusy(false);
+  }
+}
 async function manualSync(){
   if (!auth) return;
   const res = await syncNow({ reason: 'manual' });
@@ -1788,6 +2336,8 @@ function doSignOut(){
   const token = auth && auth.access_token;
   if (token) cloudRequest('/auth/v1/logout', { method: 'POST', token }).catch(() => {});
   storeAuth(null);
+  clearAccess(); accessError = ''; accessBusy = false;
+  adminKeyCache = ''; adminResultCodes = []; adminBusy = false;
   try { localStorage.removeItem(OWNER_KEY); localStorage.removeItem(CLOUD_META_KEY); localStorage.removeItem(STORE_KEY); } catch (e) {}
   if (sync.timer) { clearTimeout(sync.timer); sync.timer = null; }
   sync.queued = null; sync.status = 'off'; sync.error = ''; sync.notice = ''; sync.lastSyncAt = 0;
@@ -1885,10 +2435,12 @@ function recordAttempt(qid, correct, opts){
 /* ============================================================
    App state & router
    ============================================================ */
+const ADMIN_ROUTE = 'jkgl-manage-7b2e';
 let ui = {
   route: null, routeName: 'home', 
   sidebarOpen: false, modalOpen: false, modalKind: '', _confirm: null,
   setup: null, examSetup: null, pendingImport: null,
+  myAnswerQid: null, myAnswerDraft: null, myAnswerHadCustom: false,
   wrongFilter: { status: 'active', ch: 'all', type: 'all' }
 };
 function parseHash(){
@@ -1926,16 +2478,27 @@ function openModal(html, opts){
   ui.modalKind = opts.kind || '';
   document.getElementById('modalRoot').innerHTML =
     '<div class="modal-backdrop" onclick="if(event.target===this)closeModal()">' +
-      '<div class="modal' + (opts.wide ? ' modal-wide' : '') + '" role="dialog" aria-modal="true">' + html + '</div>' +
+      '<div class="modal' + (opts.wide ? ' modal-wide' : '') + (opts.xwide ? ' modal-xwide' : '') + '" role="dialog" aria-modal="true">' + html + '</div>' +
     '</div>';
   document.body.classList.add('modal-open');
 }
 function closeModal(){
+  const wasKind = ui.modalKind;
   ui.modalOpen = false;
   ui.modalKind = '';
   document.getElementById('modalRoot').innerHTML = '';
   document.body.classList.remove('modal-open');
   ui._confirm = null;
+  if (wasKind === 'adminUsers') adminResetUsersState();
+  if (wasKind === 'adminHub' || wasKind === 'adminUsers' || wasKind === 'adminCodes' || (wasKind === 'account' && !auth)) {
+    setTimeout(() => {
+      if (ui.modalOpen || location.hash !== '#/' + ADMIN_ROUTE) return;
+      try {
+        history.replaceState(null, '', location.pathname + location.search + '#/home');
+        render();
+      } catch (e) { location.hash = '#/home'; }
+    }, 0);
+  }
 }
 function confirmDialog(title, message, okText, onOk, danger){
   ui._confirm = onOk;
@@ -1984,7 +2547,7 @@ async function copyText(text){
    Sidebar & topbar
    ============================================================ */
 function navItems(route){
-  const active = activeWrongIds().length;
+  const active = wrongStats().active;
   const isPractice = route.name === 'practice';
   const wrongMode = isPractice && store.activePractice && store.activePractice.wrongMode;
   const examActive = ['exam', 'exam-run', 'exam-result'].includes(route.name);
@@ -2000,11 +2563,13 @@ function navItems(route){
   ).join('');
 }
 function renderSidebar(route){
-  const chapters = BANK.chapters.map(c =>
-    '<button class="side-chapter" onclick="openSetupFromSidebar(\'' + c.id + '\')">' +
-      '<span class="sc-num">' + c.num + '</span><span class="sc-title">' + esc(c.title) + '</span><span class="sc-count">' + c.total + '</span>' +
-    '</button>'
-  ).join('');
+  const chapters = BANK.chapters.map(c => {
+    const locked = !canAccessChapter(c.id);
+    return '<button class="side-chapter' + (locked ? ' locked' : '') + '" onclick="openSetupFromSidebar(\'' + c.id + '\')">' +
+      '<span class="sc-num">' + c.num + '</span><span class="sc-title">' + esc(c.title) + '</span>' +
+      (locked ? '<span class="sc-count sc-lock" title="需激活">' + ic('lock') + '</span>' : '<span class="sc-count">' + c.total + '</span>') +
+    '</button>';
+  }).join('');
   document.getElementById('sidebarRoot').innerHTML =
     '<div class="sidebar-overlay' + (ui.sidebarOpen ? ' show' : '') + '" id="sidebarOverlay" onclick="toggleSidebar(false)"></div>' +
     '<aside class="sidebar' + (ui.sidebarOpen ? ' open' : '') + '" id="sidebar" aria-label="主导航">' +
@@ -2022,6 +2587,7 @@ function renderSidebar(route){
       '<div class="sidebar-foot">' +
         '<div class="save-indicator"><span class="save-dot ' + syncStatusInfo().cls + '"></span><span>' + esc(syncStatusInfo().sidebar) + '</span></div>' +
         '<button class="manage-btn account-manage-btn" onclick="closeSidebar();openAccountModal()">' + ic('user') + '<span>' + (auth ? '账号 · ' + esc(accountHandle()) : '登录 / 注册 · 云同步') + '</span></button>' +
+        '<button class="manage-btn access-manage-btn' + (isActivated() ? ' active' : '') + '" onclick="closeSidebar();openActivationModal()">' + ic(isActivated() ? 'unlock' : 'key') + '<span>' + (isActivated() ? '已激活 · 全部章节可用' : '试用模式 · 输入激活码') + '</span></button>' +
         '<button class="manage-btn" onclick="closeSidebar();openDataModal()">' + ic('settings') + '<span>数据管理 · 备份 / 清空</span></button>' +
       '</div>' +
     '</aside>';
@@ -2052,6 +2618,7 @@ function renderTopbar(route){
       '<div class="top-right">' +
         '<div class="top-stat">今日 <b>' + (today.attempts || 0) + '</b> 题</div>' +
         '<div class="top-stat">正确率 <b>' + ov.accuracy + '%</b></div>' +
+        accessChipHTML() +
         accountChipHTML() +
       '</div>' +
     '</header>';
@@ -2072,6 +2639,7 @@ function closeSidebar(){ if (ui.sidebarOpen) toggleSidebar(false); }
 function render(){
   const route = parseHash();
   // guards
+  const isAdminRoute = route.name === ADMIN_ROUTE;
   if (route.name === 'practice' && (!store.activePractice || !store.activePractice.qids || !store.activePractice.qids.every(id => QMAP[id]))) {
     if (store.activePractice) { store.activePractice = null; save(); }
     if (location.hash !== '#/chapters') { location.hash = '#/chapters'; return; }
@@ -2100,6 +2668,33 @@ function render(){
   else html = homeHTML();
   view.innerHTML = html;
   if (route.name === 'exam-run') updateExamTimer();
+  if (isAdminRoute && !ui.modalOpen) openAdminHubModal();
+}
+
+function accessChipHTML(){
+  if (isActivated()) return '<button class="access-chip on" onclick="openActivationModal()" title="已激活，全部章节可用">' + ic('unlock') + '<span class="ac-label">已激活</span></button>';
+  return '<button class="access-chip" onclick="openActivationModal()" title="试用模式：仅开放第 1 章，点击输入激活码">' + ic('key') + '<span class="ac-label">激活</span></button>';
+}
+function trialBannerHTML(){
+  const logged = !!auth;
+  return '<div class="trial-banner"><div class="tb-left"><span class="tb-icon">' + ic('lock') + '</span><div><b>试用模式 · 仅开放第 1 章</b><span>' + (logged ? '当前账号输入激活码后，可解锁第 2–' + BANK.meta.chapters + ' 章、全题库统一刷题和跨章模拟考试。' : '登录账号后输入激活码，可解锁第 2–' + BANK.meta.chapters + ' 章、全题库统一刷题和跨章模拟考试。') + '</span></div></div>' +
+    '<div class="tb-actions"><button class="btn btn-primary btn-sm" onclick="openActivationModal()">' + ic('key') + (logged ? '输入激活码' : '登录并激活') + '</button></div></div>';
+}
+function lockedSessionHTML(kind){
+  const title = kind === 'exam' ? '这场模拟考试包含需激活的章节' : kind === 'result' ? '这份考试复盘包含需激活的章节' : '当前练习包含需激活的章节';
+  const desc = kind === 'result'
+    ? '当前是试用模式，仅可学习第 1 章的内容。激活后可以查看完整考试结果和逐题复盘。'
+    : '当前是试用模式，仅可学习第 1 章的内容。激活后可以继续之前保存的跨章练习 / 考试。';
+  return '<div class="card locked-panel">' +
+    '<div class="locked-icon">' + ic('lock') + '</div>' +
+    '<div class="eyebrow">需要激活</div>' +
+    '<h2>' + title + '</h2>' +
+    '<p>' + desc + '</p>' +
+    '<div class="locked-actions">' +
+      '<button class="btn btn-primary btn-lg" onclick="openActivationModal()">' + ic('key') + '输入激活码</button>' +
+      '<button class="btn btn-soft btn-lg" onclick="go(\'chapters\')">先去第 1 章练习</button>' +
+    '</div>' +
+  '</div>';
 }
 
 /* ============================================================
@@ -2112,24 +2707,24 @@ function homeHTML(){
   const t = store.daily[dateKey()] || { attempts: 0, correct: 0 };
   const goal = 20;
   const todayPct = Math.min(100, Math.round((t.attempts || 0) / goal * 100));
-  const p = store.activePractice;
-  const ex = store.activeExam;
+  const p = activePracticeAccessible() ? store.activePractice : null;
+  const ex = activeExamAccessible() ? store.activeExam : null;
   let primary;
   if (ex) primary = { label: '继续模拟考试', sub: '已答 ' + examAnsweredCount(ex) + ' / ' + ex.qids.length + ' 题', path: 'exam-run', icon: 'exam' };
   else if (p && !p.finished) primary = { label: '继续上次练习', sub: p.title + ' · 已答 ' + practiceAnsweredCount(p) + ' / ' + p.qids.length + ' 题', path: 'practice', icon: 'play' };
-  else primary = { label: '开始章节练习', sub: '按章节或统一刷题', path: 'chapters', icon: 'book' };
+  else primary = { label: '开始章节练习', sub: isActivated() ? '按章节或统一刷题' : '试用第 1 章 · 激活解锁全部', path: 'chapters', icon: 'book' };
 
   const chapterRows = BANK.chapters.map(c => {
     const cs = chapterStats(c);
-    const chips = TYPE_ORDER.filter(ty => c.counts[ty] > 0).map(ty => '<span class="chip">' + ty + ' ' + c.counts[ty] + '</span>').join('');
-    return '<div class="home-chapter" onclick="openSetup(\'' + c.id + '\')" role="button" tabindex="0" onkeydown="if(event.key===\'Enter\')openSetup(\'' + c.id + '\')">' +
+    const locked = !canAccessChapter(c.id);
+    return '<div class="home-chapter' + (locked ? ' locked' : '') + '" onclick="openSetup(\'' + c.id + '\')" role="button" tabindex="0" onkeydown="if(event.key===\'Enter\')openSetup(\'' + c.id + '\')">' +
       '<div class="hc-num">' + pad2(c.num) + '</div>' +
       '<div class="hc-main">' +
-        '<div class="hc-title"><span>' + esc(c.title) + '</span></div>' +
+        '<div class="hc-title"><span>' + esc(c.title) + '</span>' + (locked ? '<span class="hc-lock-tag">' + ic('lock') + '需激活</span>' : '') + '</div>' +
         '<div class="mini-progress"><i style="width:' + cs.progress + '%"></i></div>' +
         '<div class="hc-meta"><span>已练 ' + cs.done + '/' + cs.total + '</span><span>正确率 ' + (cs.attempts ? cs.accuracy + '%' : '—') + '</span><span>' + c.counts.A1 + ' 单选 · ' + c.counts.X + ' 多选' + (c.counts.CASE ? ' · ' + c.counts.CASE + ' 病例' : '') + '</span></div>' +
       '</div>' +
-      '<div class="hc-percent"><b>' + cs.progress + '%</b><span>完成</span></div>' +
+      (locked ? '<div class="hc-percent hc-percent-lock"><b>' + ic('lock') + '</b><span>需激活</span></div>' : '<div class="hc-percent"><b>' + cs.progress + '%</b><span>完成</span></div>') +
       '<div class="hc-chevron">' + ic('chevronRight') + '</div>' +
     '</div>';
   }).join('');
@@ -2149,6 +2744,7 @@ function homeHTML(){
   }).join('');
 
   return '' +
+  (isActivated() ? '' : trialBannerHTML()) +
   '<section class="hero">' +
     '<div class="hero-copy">' +
       '<div class="eyebrow">金匮要略 · 章节题库</div>' +
@@ -2205,7 +2801,10 @@ function homeHTML(){
 /* ============================================================
    Practice session creation
    ============================================================ */
-function listForScope(scope){ return scope === 'all' ? QLIST : (CHMAP[scope] ? CHMAP[scope].questions : []); }
+function listForScope(scope){
+  if (!isActivated()) return scope === FREE_CHAPTER_ID && CHMAP[FREE_CHAPTER_ID] ? CHMAP[FREE_CHAPTER_ID].questions : [];
+  return scope === 'all' ? QLIST : (CHMAP[scope] ? CHMAP[scope].questions : []);
+}
 function countByType(list){ const c = { A1:0, B:0, X:0, CASE:0 }; list.forEach(q => c[q.type]++); return c; }
 function allocateSeats(caps, weights, total){
   const types = TYPE_ORDER.filter(t => caps[t] > 0 && (weights[t] || 0) > 0);
@@ -2247,7 +2846,8 @@ function pickPracticeQuestions(pool, n, random){
   return picked.slice(0, n);
 }
 function startPractice(scope, types, count, random){
-  const pool = listForScope(scope).filter(q => types[q.type]);
+  if (!isActivated() && scope !== FREE_CHAPTER_ID) { openActivationModal(); return; }
+  const pool = listForScope(scope).filter(q => types[q.type] && canAccessQid(q.id));
   if (!pool.length) { toast('请至少选择一个有题目的题型', 'warn'); return; }
   const n = clamp(parseInt(count, 10) || 1, 1, pool.length);
   const picked = pickPracticeQuestions(pool, n, !!random);
@@ -2266,11 +2866,13 @@ function startPractice(scope, types, count, random){
 }
 function quickStart(n){
   const types = { A1:true, B:true, X:true, CASE:true };
-  startPractice('all', types, n, true);
+  startPractice(isActivated() ? 'all' : FREE_CHAPTER_ID, types, n, true);
 }
 function startWrongPractice(ids, title){
-  ids = (ids || []).filter(id => QMAP[id]);
-  if (!ids.length) { toast('当前没有可重练的错题', 'warn'); return; }
+  const rawIds = (ids || []).filter(id => QMAP[id]);
+  ids = rawIds.filter(canAccessQid);
+  if (!ids.length) { if (rawIds.length && !isActivated()) openActivationModal(); else toast('当前没有可重练的错题', 'warn'); return; }
+  if (!isActivated() && rawIds.length > ids.length) toast('试用模式仅重练第 1 章错题', 'warn');
   store.activePractice = {
     id: 'pr_' + Date.now(), scope: 'wrong', title: title || '错题重练', qids: [...ids], idx: 0,
     answers: {}, pending: {}, startedAt: Date.now(), wrongMode: true, finished: false, finishedAt: null,
@@ -2286,8 +2888,8 @@ function startWrongPractice(ids, title){
    Chapters view & setup modal
    ============================================================ */
 function chaptersHTML(){
-  const p = store.activePractice, ex = store.activeExam;
-  let banners = '';
+  const p = activePracticeAccessible() ? store.activePractice : null, ex = activeExamAccessible() ? store.activeExam : null;
+  let banners = isActivated() ? '' : trialBannerHTML();
   if (ex) {
     banners += '<div class="resume-banner banner-gold"><div class="rb-left"><div class="rb-icon">' + ic('exam') + '</div><div class="rb-text"><b>有一场模拟考试尚未交卷</b> · 已答 ' + examAnsweredCount(ex) + ' / ' + ex.qids.length + ' 题，接着做完吧。</div></div>' +
       '<div class="rb-actions"><button class="btn btn-primary btn-sm" onclick="go(\'exam-run\')">继续考试</button><button class="btn btn-soft btn-sm" onclick="go(\'exam\')">查看组卷页</button></div></div>';
@@ -2303,10 +2905,12 @@ function chaptersHTML(){
   }
   const cards = BANK.chapters.map(c => {
     const cs = chapterStats(c);
+    const locked = !canAccessChapter(c.id);
     const chips = TYPE_ORDER.filter(ty => c.counts[ty] > 0).map(ty => '<span class="tbadge t-' + ty + '">' + ty + ' ' + c.counts[ty] + '</span>').join('');
     const hint = c.counts.CASE ? '含 ' + c.counts.CASE + ' 道病例分析' : 'A1 与 X 型题';
-    return '<article class="chapter-card">' +
+    return '<article class="chapter-card' + (locked ? ' locked' : '') + '">' +
       '<div class="bg-num">' + pad2(c.num) + '</div>' +
+      (locked ? '<div class="cc-lock-ribbon">' + ic('lock') + '需激活</div>' : '') +
       '<div class="cc-top"><span class="cc-ch-num">第 ' + c.num + ' 章</span><span class="cc-total">共 ' + c.total + ' 题</span></div>' +
       '<h3>' + esc(c.title) + '</h3>' +
       '<div class="chips">' + chips + '</div>' +
@@ -2314,14 +2918,20 @@ function chaptersHTML(){
         '<div class="cc-progress-meta"><span>已练 ' + cs.done + ' / ' + cs.total + ' 题</span><span>' + (cs.attempts ? '正确率 <b>' + cs.accuracy + '%</b>' : '尚未开始') + '</span></div>' +
         '<div class="mini-progress"><i style="width:' + cs.progress + '%"></i></div>' +
       '</div>' +
-      '<div class="cc-actions"><span class="cc-hint">' + hint + '</span><button class="btn btn-primary btn-sm" onclick="openSetup(\'' + c.id + '\')">选题型与题量 ' + ic('arrowRight') + '</button></div>' +
+      '<div class="cc-actions"><span class="cc-hint">' + (locked ? '第 2–' + BANK.meta.chapters + ' 章需激活后学习' : hint) + '</span>' +
+        (locked
+          ? '<button class="btn btn-soft btn-sm" onclick="openActivationModal()">' + ic('key') + '激活解锁</button>'
+          : '<button class="btn btn-primary btn-sm" onclick="openSetup(\'' + c.id + '\')">选题型与题量 ' + ic('arrowRight') + '</button>') +
+      '</div>' +
     '</article>';
   }).join('');
   const guide = TYPE_ORDER.map(ty => '<span class="chip"><span class="tbadge t-' + ty + '">' + ty + '</span>' + esc(TYPE_META[ty].desc) + '</span>').join('');
   return '' +
     '<div class="page-head">' +
       '<div><div class="eyebrow">章节练习</div><h2>按章节刷题</h2><p>选择一章逐题练习，或把整个题库混在一起刷。每道选择题都会即时给出对错和正确答案，错题自动收进错题本；病例分析先写思路，再对照参考答案自评。</p></div>' +
-      '<div class="page-head-actions"><button class="btn btn-primary btn-lg" onclick="openSetup(\'all\')">' + ic('layers') + '全题库 · 统一刷题</button></div>' +
+      '<div class="page-head-actions">' + (isActivated()
+        ? '<button class="btn btn-primary btn-lg" onclick="openSetup(\'all\')">' + ic('layers') + '全题库 · 统一刷题</button>'
+        : '<button class="btn btn-soft btn-lg" onclick="openActivationModal()">' + ic('lock') + '激活后解锁全题库</button>') + '</div>' +
     '</div>' +
     banners +
     '<div class="chapter-grid">' + cards + '</div>' +
@@ -2338,8 +2948,9 @@ function askDiscardExam(){
     touchRemoved('exam'); store.activeExam = null; save(); closeModal(); rerender(); toast('已放弃本场考试');
   }, true);
 }
-function openSetupFromSidebar(chId){ closeSidebar(); openSetup(chId); }
+function openSetupFromSidebar(chId){ closeSidebar(); if (!canAccessChapter(chId)) { openActivationModal(); return; } openSetup(chId); }
 function openSetup(scope){
+  if (scope === 'all' ? !isActivated() : !canAccessChapter(scope)) { openActivationModal(); return; }
   const pool = listForScope(scope);
   if (!pool.length) { toast('该范围暂时没有题目', 'warn'); return; }
   const avail = countByType(pool);
@@ -2487,6 +3098,7 @@ function practiceStats(s){
 function practiceHTML(){
   const s = store.activePractice;
   if (!s) return '';
+  if (!canAccessQids(s.qids)) return lockedSessionHTML('practice');
   if (s.finished) return practiceSummaryHTML(s);
   const q = QMAP[s.qids[s.idx]];
   if (!q) return '';
@@ -2531,7 +3143,7 @@ function practiceQuestionInner(q, res, s){
       let cls = 'opt', mark = '';
       if (res) {
         cls += ' locked';
-        const isAns = q.type === 'X' ? q.answer.includes(k) : q.answer === k;
+        const isAns = answerKeyList(effectiveAnswer(q)).includes(k);
         const isSel = selected.includes(k);
         if (isAns) {
           cls += ' correct';
@@ -2562,10 +3174,12 @@ function practiceQuestionInner(q, res, s){
       else body += '<div class="self-assess"><div class="sa-q">对照参考答案，你答得怎么样？</div><div class="sa-actions"><button class="btn btn-ok btn-sm" onclick="selfAssessCase(true)">' + ic('check') + '答对了</button><button class="btn btn-bad btn-sm" onclick="selfAssessCase(false)">' + ic('x') + '没答对，加入错题</button></div></div>';
     }
   }
+  const customOn = q.type !== 'CASE' && hasCustomAnswer(q);
   return '<div class="q-top">' +
       '<span class="tbadge t-' + q.type + '">' + esc(meta.badge) + '</span>' +
       '<span class="q-index">第 ' + q.no + ' 题</span>' +
       '<span class="q-source">原书 P' + q.page + '</span>' +
+      (q.type !== 'CASE' ? '<button type="button" class="my-ans-btn' + (customOn ? ' on' : '') + '" onclick="openMyAnswerModal(\'' + q.id + '\')" title="对答案有异议？只修改自己账号里的本题答案">' + ic('edit') + (customOn ? '已改答案' : '改答案') + '</button>' : '') +
     '</div>' +
     '<div class="q-prompt' + ((isCase || String(q.prompt).indexOf('\n') >= 0) ? ' pre-line' : '') + '">' + esc(q.prompt) + '</div>' +
     hint + body;
@@ -2589,8 +3203,9 @@ function canGoNext(q, res){
 function wrongReasonText(q, selected){
   if (!selected || !selected.length) return '未作答';
   if (q.type === 'X') {
-    const missing = q.answer.filter(x => !selected.includes(x));
-    const extra = selected.filter(x => !q.answer.includes(x));
+    const answer = answerKeyList(effectiveAnswer(q));
+    const missing = answer.filter(x => !selected.includes(x));
+    const extra = selected.filter(x => !answer.includes(x));
     const parts = [];
     if (missing.length) parts.push('漏选 ' + missing.join('、'));
     if (extra.length) parts.push('多选 ' + extra.join('、'));
@@ -2609,10 +3224,157 @@ function feedbackHTML(q, res, s){
   } else {
     sub = wrongReasonText(q, res.selected) + '。已加入错题本，之后可以在错题本里单独重练。';
   }
+  const customNote = q.type !== 'CASE' && hasCustomAnswer(q);
+  const editBtn = q.type !== 'CASE' ? '<div class="fb-tools"><button type="button" class="fb-ans-btn" onclick="openMyAnswerModal(\'' + q.id + '\')">' + ic('edit') + '答案有异议？改我的答案</button>' + (customNote ? '<span class="my-ans-chip">已按我的答案判分</span>' : '') + '</div>' : '';
   return '<div class="feedback ' + (ok ? 'ok' : 'bad') + '">' +
     '<div class="fb-icon">' + ic(ok ? 'check' : 'x') + '</div>' +
-    '<div class="fb-body"><div class="fb-title">' + (ok ? '回答正确' : '回答错误') + (q.type !== 'CASE' ? '<span class="fb-ans">正确答案：' + ansStr(q.answer) + '</span>' : '<span class="fb-ans">自评结果</span>') + '</div>' +
-    '<div class="fb-sub">' + esc(sub) + '</div></div></div>';
+    '<div class="fb-body"><div class="fb-title">' + (ok ? '回答正确' : '回答错误') + (q.type !== 'CASE' ? '<span class="fb-ans">' + (customNote ? '我的答案：' : '正确答案：') + ansStr(effectiveAnswer(q)) + '</span>' : '<span class="fb-ans">自评结果</span>') + '</div>' +
+    '<div class="fb-sub">' + esc(sub) + '</div>' + editBtn + '</div></div>';
+}
+/* ---------- 我的答案（仅当前账号生效） ---------- */
+function myAnswerModalNote(q){
+  const s = store.activePractice;
+  const finished = (ui.routeName === 'practice' && s && s.finished) || ui.routeName === 'exam-result';
+  if (finished) return '这份已完成记录的成绩不会重算；之后的练习和模拟考试会按你的答案判分。';
+  if (ui.routeName === 'exam-run') return '本场模拟考试交卷时会按你的答案判分。';
+  if (ui.routeName === 'practice' && s && s.answers && s.answers[q.id]) return '本题已经作答，保存后会按你的答案重新判分。';
+  return '保存后会用于之后的判题和解析。';
+}
+function myAnswerPickedText(){
+  const q = QMAP[ui.myAnswerQid]; if (!q) return '';
+  const arr = q.type === 'X' ? (Array.isArray(ui.myAnswerDraft) ? ui.myAnswerDraft : []) : (ui.myAnswerDraft ? [ui.myAnswerDraft] : []);
+  if (arr.length) return '已选：' + arr.join('、');
+  return q.type === 'X' ? '请勾选至少一项' : '请选择一个选项';
+}
+function openMyAnswerModal(qid){
+  const q = QMAP[qid];
+  if (!q || q.type === 'CASE') { toast('病例分析题是主观题，不支持修改答案选项', 'warn'); return; }
+  const custom = customAnswerOf(qid);
+  ui.myAnswerQid = qid;
+  ui.myAnswerHadCustom = custom !== null;
+  ui.myAnswerDraft = custom === null
+    ? (q.type === 'X' ? [] : '')
+    : (q.type === 'X' ? [...answerKeyList(custom)] : String(custom));
+  const meta = TYPE_META[q.type];
+  const draftArr = q.type === 'X' ? ui.myAnswerDraft : (ui.myAnswerDraft ? [ui.myAnswerDraft] : []);
+  const optsHtml = LETTERS.split('').filter(k => q.options[k] !== undefined).map(k => {
+    const on = draftArr.includes(k);
+    return '<button type="button" class="my-ans-opt' + (on ? ' on' : '') + '" data-myans="' + k + '" aria-pressed="' + (on ? 'true' : 'false') + '" onclick="pickMyAnswer(\'' + k + '\')">' +
+      '<span class="letter">' + k + '</span><span class="my-ans-opt-text">' + esc(q.options[k]) + '</span><span class="my-ans-opt-mark">' + ic('check') + '</span></button>';
+  }).join('');
+  const saveDisabled = draftArr.length === 0;
+  openModal(
+    '<div class="modal-head"><div><div class="eyebrow">我的答案</div><h3>修改本题答案</h3><p>对题目答案有异议？可以设置你认为正确的选项。只改你自己账号里的判分，<b>不会影响其他同学和原题库</b>。</p></div>' +
+    '<button class="modal-close" onclick="closeModal()" aria-label="关闭">' + ic('close') + '</button></div>' +
+    '<div class="my-ans-q"><div class="my-ans-qmeta"><span class="tbadge t-' + q.type + '">' + esc(meta.badge) + '</span><span>第' + q.ch + '章 ' + esc(q._ch.title) + ' · 第 ' + q.no + ' 题</span></div><div class="my-ans-prompt">' + esc(q.prompt) + '</div></div>' +
+    '<div class="modal-tip">' + ic('info') + '<span>仅自己账号生效' + (auth ? '，保存后自动同步到你的其他设备' : '；当前未登录，登录账号后可同步到其他设备') + '。' + esc(myAnswerModalNote(q)) + '</span></div>' +
+    '<div class="my-ans-label"><span>' + (q.type === 'X' ? '多选题：可以勾选多个选项' : '单选题：请选择一个选项') + '</span><span id="myAnsPicked">' + esc(myAnswerPickedText()) + '</span></div>' +
+    '<div class="my-ans-options">' + optsHtml + '</div>' +
+    '<div class="modal-actions my-ans-actions">' +
+      (ui.myAnswerHadCustom ? '<button type="button" class="btn btn-soft my-ans-reset" onclick="resetMyAnswer()">' + ic('rotate') + '恢复题库默认</button>' : '') +
+      '<button type="button" class="btn btn-soft" onclick="closeModal()">取消</button>' +
+      '<button type="button" class="btn btn-primary" id="myAnsSaveBtn" onclick="saveMyAnswer()" ' + (saveDisabled ? 'disabled' : '') + '>保存为我的答案</button>' +
+    '</div>',
+    { kind: 'myAnswer' }
+  );
+}
+function syncMyAnswerModalUI(){
+  const q = QMAP[ui.myAnswerQid]; if (!q) return;
+  const arr = q.type === 'X' ? (Array.isArray(ui.myAnswerDraft) ? ui.myAnswerDraft : []) : (ui.myAnswerDraft ? [ui.myAnswerDraft] : []);
+  document.querySelectorAll('.my-ans-opt').forEach(btn => {
+    const k = btn.getAttribute('data-myans');
+    const on = arr.includes(k);
+    btn.classList.toggle('on', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  const picked = document.getElementById('myAnsPicked'); if (picked) picked.textContent = myAnswerPickedText();
+  const saveBtn = document.getElementById('myAnsSaveBtn'); if (saveBtn) saveBtn.disabled = arr.length === 0;
+}
+function pickMyAnswer(k){
+  const q = QMAP[ui.myAnswerQid]; if (!q || !q.options || q.options[k] === undefined) return;
+  if (q.type === 'X') {
+    let arr = Array.isArray(ui.myAnswerDraft) ? [...ui.myAnswerDraft] : [];
+    if (arr.includes(k)) arr = arr.filter(x => x !== k); else arr.push(k);
+    ui.myAnswerDraft = arr.sort();
+  } else {
+    ui.myAnswerDraft = k;
+  }
+  syncMyAnswerModalUI();
+}
+function adjustAttemptAfterAnswerChange(qid, oldCorrect, newCorrect, selected, wrongMode){
+  if (oldCorrect === newCorrect) return;
+  const now = Date.now();
+  const delta = newCorrect ? 1 : -1;
+  const st = store.stats[qid];
+  if (st) {
+    st.correct = Math.max(0, (st.correct || 0) + delta);
+    st.wrong = Math.max(0, (st.wrong || 0) - delta);
+    st.lastCorrect = !!newCorrect;
+    st.lastAt = now;
+  }
+  const day = store.daily[dateKey()];
+  if (day) {
+    day.correct = clamp((day.correct || 0) + delta, 0, day.attempts || 0);
+    day.at = now;
+  }
+  if (newCorrect) {
+    const w = store.wrong[qid];
+    if (w && !w.mastered) {
+      w.wrongCount = Math.max(0, (w.wrongCount || 0) - 1);
+      w.correctStreak = (w.correctStreak || 0) + 1;
+      w.lastAt = now;
+      if (w.wrongCount <= 0) delete store.wrong[qid];
+      else store.wrong[qid] = w;
+    }
+  } else {
+    const w = store.wrong[qid] || { wrongCount: 0, correctStreak: 0, addedAt: now };
+    w.wrongCount = (w.wrongCount || 0) + 1;
+    w.correctStreak = 0; w.mastered = false; w.masteredAt = null; w.lastAt = now;
+    if (Array.isArray(selected) && selected.length) w.lastSelected = selected.join('');
+    store.wrong[qid] = w;
+  }
+}
+function applyMyAnswerCommit(q, newAnswer){
+  if (!store.customAnswers || typeof store.customAnswers !== 'object') store.customAnswers = {};
+  const now = Date.now();
+  const stored = newAnswer === null ? null : normalizeCustomAnswer(q, newAnswer);
+  if (stored === null) store.customAnswers[q.id] = { answer: null, updatedAt: now };
+  else store.customAnswers[q.id] = { answer: q.type === 'X' ? [...stored] : stored, updatedAt: now };
+  let regraded = null;
+  const s = store.activePractice;
+  if (s && !s.finished && Array.isArray(s.qids) && s.qids.includes(q.id) && q.type !== 'CASE') {
+    const res = s.answers && s.answers[q.id];
+    if (res && typeof res.correct === 'boolean' && Array.isArray(res.selected)) {
+      const oldCorrect = res.correct;
+      const newCorrect = isCorrect(q, res.selected);
+      if (newCorrect !== oldCorrect) {
+        res.correct = newCorrect;
+        adjustAttemptAfterAnswerChange(q.id, oldCorrect, newCorrect, res.selected, s.wrongMode);
+        regraded = newCorrect;
+      }
+    }
+  }
+  return regraded;
+}
+function saveMyAnswer(){
+  const q = QMAP[ui.myAnswerQid]; if (!q) return;
+  const picked = normalizeCustomAnswer(q, ui.myAnswerDraft);
+  if (!picked) { toast(q.type === 'X' ? '请至少勾选一个选项' : '请先选择一个选项', 'warn'); return; }
+  const wasFinished = (ui.routeName === 'practice' && store.activePractice && store.activePractice.finished) || ui.routeName === 'exam-result';
+  const regraded = applyMyAnswerCommit(q, picked);
+  ui.myAnswerQid = null; ui.myAnswerDraft = null; ui.myAnswerHadCustom = false;
+  closeModal(); save(); rerender();
+  if (regraded === true) toast('已保存，本题已按你的答案改判为正确', 'ok');
+  else if (regraded === false) toast('已保存，本题已按你的答案改判为错误', 'ok');
+  else if (wasFinished) toast('已保存为你的答案；之后的练习按你的答案判分，本次成绩不重算', 'ok');
+  else toast('已保存为你的答案，仅自己账号生效', 'ok');
+}
+function resetMyAnswer(){
+  const q = QMAP[ui.myAnswerQid]; if (!q) return;
+  const regraded = applyMyAnswerCommit(q, null);
+  ui.myAnswerQid = null; ui.myAnswerDraft = null; ui.myAnswerHadCustom = false;
+  closeModal(); save(); rerender();
+  toast(regraded === true ? '已恢复题库默认答案，本题已改判为正确' : regraded === false ? '已恢复题库默认答案，本题已改判为错误' : '已恢复题库默认答案', 'ok');
 }
 function selectSingle(letter){
   const s = store.activePractice, q = QMAP[s.qids[s.idx]];
@@ -2738,15 +3500,15 @@ function wrongFiltered(){
   const f = ui.wrongFilter;
   const statusIds = f.status === 'active' ? activeWrongIds() : f.status === 'mastered' ? masteredWrongIds() : allWrongIds();
   return statusIds.filter(id => {
-    const q = QMAP[id]; if (!q) return false;
+    const q = QMAP[id]; if (!q || !canAccessQid(id)) return false;
     if (f.ch !== 'all' && ('ch' + q.ch) !== f.ch) return false;
     if (f.type !== 'all' && q.type !== f.type) return false;
     return true;
   });
 }
 function wrongStats(){
-  const active = activeWrongIds().length, mastered = masteredWrongIds().length;
-  return { active, mastered, all: allWrongIds().length };
+  const active = activeWrongIds().filter(canAccessQid).length, mastered = masteredWrongIds().filter(canAccessQid).length;
+  return { active, mastered, all: allWrongIds().filter(canAccessQid).length };
 }
 function wrongCaseBrief(q){
   const lines = String(q.answerText || '').split('\n').filter(Boolean);
@@ -2757,7 +3519,7 @@ function wrongCaseBrief(q){
 function wrongHTML(){
   const f = ui.wrongFilter;
   const ws = wrongStats(); const list = wrongFiltered();
-  const chOpts = '<option value="all"' + (f.ch === 'all' ? ' selected' : '') + '>全部章节</option>' + BANK.chapters.map(c => '<option value="' + c.id + '"' + (f.ch === c.id ? ' selected' : '') + '>第' + c.num + '章 ' + esc(c.title) + '</option>').join('');
+  const chOpts = '<option value="all"' + (f.ch === 'all' ? ' selected' : '') + '>全部章节</option>' + BANK.chapters.filter(c => canAccessChapter(c.id)).map(c => '<option value="' + c.id + '"' + (f.ch === c.id ? ' selected' : '') + '>第' + c.num + '章 ' + esc(c.title) + '</option>').join('');
   const typeOpts = '<option value="all"' + (f.type === 'all' ? ' selected' : '') + '>全部题型</option>' + TYPE_ORDER.map(t => '<option value="' + t + '"' + (f.type === t ? ' selected' : '') + '>' + esc(TYPE_META[t].short) + '</option>').join('');
   const cards = list.map(id => {
     const q = QMAP[id], w = store.wrong[id] || {};
@@ -2766,7 +3528,7 @@ function wrongHTML(){
     if (q.type === 'CASE') {
       answerLine = '<div class="wc-answer"><b>参考要点：</b>' + esc(wrongCaseBrief(q)) + '<span class="sep">·</span>点“重做”查看完整参考答案</div>';
     } else {
-      answerLine = '<div class="wc-answer"><span>正确答案 <b>' + ansStr(q.answer) + '</b></span>' + (w.lastSelected ? '<span class="sep">·</span><span>上次作答 <b>' + esc(w.lastSelected) + '</b></span>' : '') + '<span class="sep">·</span><span>累计错 ' + (w.wrongCount || 1) + ' 次</span></div>';
+      answerLine = '<div class="wc-answer"><span>正确答案 <b>' + ansStr(effectiveAnswer(q)) + '</b></span>' + (hasCustomAnswer(q) ? '<span class="my-ans-chip">我的答案</span>' : '') + (w.lastSelected ? '<span class="sep">·</span><span>上次作答 <b>' + esc(w.lastSelected) + '</b></span>' : '') + '<span class="sep">·</span><span>累计错 ' + (w.wrongCount || 1) + ' 次</span>' + (q.type !== 'CASE' ? '<button type="button" class="link-btn wc-ans-edit" onclick="openMyAnswerModal(\'' + q.id + '\')">' + ic('edit') + '改答案</button>' : '') + '</div>';
     }
     return '<article class="card wrong-card">' +
       '<div class="wc-top">' +
@@ -2804,7 +3566,7 @@ function wrongHTML(){
 function setWrongStatus(k){ ui.wrongFilter.status = k; render(); }
 function setWrongFilter(k, v){ ui.wrongFilter[k] = v; render(); }
 function clearWrongFilters(){ ui.wrongFilter = { status: 'active', ch: 'all', type: 'all' }; render(); }
-function redoWrong(id){ startWrongPractice([id], '错题重做'); }
+function redoWrong(id){ if (!canAccessQid(id)) { openActivationModal(); return; } startWrongPractice([id], '错题重做'); }
 function masterWrong(id){
   if (!store.wrong[id]) return;
   store.wrong[id].mastered = true; store.wrong[id].masteredAt = Date.now(); save(); render(); toast('已标为掌握，可在“已掌握”中查看');
@@ -2825,16 +3587,17 @@ function removeWrong(id){
    ============================================================ */
 const EXAM_DEFAULTS = { A1: 20, B: 10, X: 10, CASE: 2 };
 function ensureExamSetup(){
+  const allowed = BANK.chapters.filter(c => canAccessChapter(c.id)).map(c => c.id);
   if (!ui.examSetup) {
     ui.examSetup = {
-      chapters: BANK.chapters.map(c => c.id),
+      chapters: [...allowed],
       types: { A1:true, B:true, X:true, CASE:true },
       counts: { A1:20, B:10, X:10, CASE:2 }
     };
   }
   const es = ui.examSetup;
-  es.chapters = (es.chapters || []).filter(id => CHMAP[id]);
-  if (!es.chapters.length) es.chapters = BANK.chapters.map(c => c.id);
+  es.chapters = (es.chapters || []).filter(id => allowed.includes(id));
+  if (!es.chapters.length) es.chapters = [...allowed];
   const pools = examPools();
   TYPE_ORDER.forEach(t => {
     es.counts[t] = clamp(parseInt(es.counts[t], 10) || 0, 0, pools[t]);
@@ -2844,7 +3607,7 @@ function ensureExamSetup(){
 function examPools(){
   const set = new Set(ui.examSetup ? ui.examSetup.chapters : []);
   const pools = { A1:0, B:0, X:0, CASE:0 };
-  QLIST.forEach(q => { if (set.has('ch' + q.ch)) pools[q.type]++; });
+  QLIST.forEach(q => { if (set.has('ch' + q.ch) && canAccessQid(q.id)) pools[q.type]++; });
   return pools;
 }
 function examSelectedTotal(){
@@ -2884,7 +3647,7 @@ function examHistoryTitle(e){
 function examSetupHTML(){
   ensureExamSetup();
   const es = ui.examSetup, pools = examPools();
-  const active = store.activeExam;
+  const active = activeExamAccessible() ? store.activeExam : null;
   let banner = '';
   if (active) {
     banner = '<div class="resume-banner banner-gold"><div class="rb-left"><div class="rb-icon">' + ic('exam') + '</div><div class="rb-text"><b>有一场未交卷的模拟考试</b> · 已答 ' + examAnsweredCount(active) + ' / ' + active.qids.length + ' 题，开始于 ' + fmtDate(active.startedAt) + '。</div></div>' +
@@ -2893,7 +3656,10 @@ function examSetupHTML(){
   const allOn = es.chapters.length === BANK.chapters.length;
   const chapterChips = BANK.chapters.map(c => {
     const on = es.chapters.includes(c.id), n = c.counts.A1 + c.counts.B + c.counts.X + c.counts.CASE;
-    return '<button type="button" class="pick-chip' + (on ? ' on' : '') + '" onclick="toggleExamChapter(\'' + c.id + '\')"><span class="pk-box">' + (on ? ic('check') : '') + '</span><span>第' + c.num + '章 ' + esc(c.title) + '</span><span class="pk-count">' + n + '</span></button>';
+    const locked = !canAccessChapter(c.id);
+    return '<button type="button" class="pick-chip' + (on && !locked ? ' on' : '') + (locked ? ' locked' : '') + '" ' + (locked ? 'disabled title="激活后可选择"' : 'onclick="toggleExamChapter(\'' + c.id + '\')"') + '>' +
+      '<span class="pk-box">' + (locked ? ic('lock') : (on ? ic('check') : '')) + '</span><span>第' + c.num + '章 ' + esc(c.title) + '</span>' +
+      (locked ? '<span class="pk-lock">需激活</span>' : '<span class="pk-count">' + n + '</span>') + '</button>';
   }).join('');
   const typeRows = TYPE_ORDER.map(t => {
     const pool = pools[t] || 0, on = !!es.types[t] && pool > 0, disabled = pool <= 0;
@@ -2912,12 +3678,16 @@ function examSetupHTML(){
       '<div class="hc-chevron">' + ic('chevronRight') + '</div></div>').join('') + '</div></section>' : '';
   return '' +
     '<div class="page-head"><div><div class="eyebrow">模拟考试</div><h2>自己组一套模拟卷</h2><p>先圈定考试范围，再逐题型勾选并填写题量。系统按题型分别随机抽题；交卷前不显示答案，交卷后统一批改、逐题复盘。</p></div>' +
-      '<div class="page-head-actions"><button class="btn btn-soft btn-lg" onclick="openSetup(\'all\')">' + ic('book') + '去章节刷题</button></div></div>' +
+      '<div class="page-head-actions"><button class="btn btn-soft btn-lg" onclick="go(\'chapters\')">' + ic('book') + '去章节刷题</button></div></div>' +
+    (isActivated() ? '' : trialBannerHTML()) +
     banner +
     '<div class="exam-grid">' +
       '<div class="exam-form">' +
         '<section class="card form-card">' +
-          '<div class="form-head"><h3><span class="step-no">1</span>考试范围</h3><div class="preset-row"><span class="form-sub">已选 ' + es.chapters.length + ' / ' + BANK.meta.chapters + ' 章</span><button class="link-btn" onclick="selectAllExamChapters()" ' + (allOn ? 'style="opacity:.35;pointer-events:none"' : '') + '>全选 ' + BANK.meta.chapters + ' 章</button></div></div>' +
+          '<div class="form-head"><h3><span class="step-no">1</span>考试范围</h3><div class="preset-row"><span class="form-sub">已选 ' + es.chapters.length + ' / ' + BANK.meta.chapters + ' 章' + (isActivated() ? '' : ' · 试用仅第 1 章') + '</span>' +
+            (isActivated()
+              ? '<button class="link-btn" onclick="selectAllExamChapters()" ' + (allOn ? 'style="opacity:.35;pointer-events:none"' : '') + '>全选 ' + BANK.meta.chapters + ' 章</button>'
+              : '<button class="link-btn" onclick="openActivationModal()">' + ic('lock') + ' 解锁全部章节</button>') + '</div></div>' +
           '<div class="pick-grid">' + chapterChips + '</div>' +
         '</section>' +
         '<section class="card form-card">' +
@@ -2929,6 +3699,7 @@ function examSetupHTML(){
     '</div>' + history;
 }
 function toggleExamChapter(id){
+  if (!canAccessChapter(id)) { toast('这个章节需要激活后才能选择', 'warn'); openActivationModal(); return; }
   const es = ui.examSetup;
   if (es.chapters.includes(id)) {
     if (es.chapters.length === 1) { toast('至少保留一章作为考试范围', 'warn'); return; }
@@ -2939,6 +3710,7 @@ function toggleExamChapter(id){
   ensureExamSetup(); render();
 }
 function selectAllExamChapters(){
+  if (!isActivated()) { openActivationModal(); return; }
   ui.examSetup.chapters = BANK.chapters.map(c => c.id); ensureExamSetup(); render();
 }
 function toggleExamType(t, checked){
@@ -2986,6 +3758,7 @@ function clearExamCounts(){
 }
 function startExam(){
   ensureExamSetup();
+  if (!isActivated()) { ui.examSetup.chapters = [FREE_CHAPTER_ID]; ensureExamSetup(); }
   const es = ui.examSetup, pools = examPools();
   const picked = [];
   TYPE_ORDER.forEach(t => {
@@ -3048,6 +3821,7 @@ function sheetGroupsHTML(e, modalMode){
 }
 function examRunHTML(){
   const e = store.activeExam; if (!e) return '';
+  if (!canAccessQids(e.qids)) return lockedSessionHTML('exam');
   const q = QMAP[e.qids[e.idx]]; if (!q) return '';
   const ans = e.answers[q.id];
   const answered = examAnsweredCount(e), total = e.qids.length;
@@ -3079,7 +3853,9 @@ function examRunHTML(){
   '<div class="exam-layout">' +
     '<div class="practice-main">' +
       '<article class="q-card exam-card">' +
-        '<div class="q-top"><span class="tbadge t-' + q.type + '">' + esc(meta.badge) + '</span><span class="q-index">第 ' + (e.idx + 1) + ' / ' + total + ' 题 · 本题第 ' + q.no + ' 题</span><span class="q-source">原书 P' + q.page + '</span></div>' +
+        '<div class="q-top"><span class="tbadge t-' + q.type + '">' + esc(meta.badge) + '</span><span class="q-index">第 ' + (e.idx + 1) + ' / ' + total + ' 题 · 本题第 ' + q.no + ' 题</span><span class="q-source">原书 P' + q.page + '</span>' +
+          (q.type !== 'CASE' ? '<button type="button" class="my-ans-btn' + (hasCustomAnswer(q) ? ' on' : '') + '" onclick="openMyAnswerModal(\'' + q.id + '\')" title="对答案有异议？只修改自己账号里的本题答案">' + ic('edit') + (hasCustomAnswer(q) ? '已改答案' : '改答案') + '</button>' : '') +
+        '</div>' +
         '<div class="q-prompt' + ((q.type === 'CASE' || String(q.prompt).indexOf('\n') >= 0) ? ' pre-line' : '') + '">' + esc(q.prompt) + '</div>' + body +
       '</article>' +
       '<div class="q-nav exam-q-nav">' +
@@ -3169,6 +3945,7 @@ function requestSubmitExam(fromSheet){
 }
 function submitExam(){
   const e = store.activeExam; if (!e) return;
+  if (!canAccessQids(e.qids)) { openActivationModal(); return; }
   const items = [], cases = [], byType = {};
   let objectiveCount = 0, correctCount = 0, wrongCount = 0, blankCount = 0;
   e.qids.forEach(id => {
@@ -3213,7 +3990,9 @@ function examResultWrongIds(ex){
 }
 function retryExamWrong(examId){
   const ex = store.exams.find(e => e.id === examId); if (!ex) return;
-  startWrongPractice(examResultWrongIds(ex), '本卷错题重练');
+  const ids = examResultWrongIds(ex);
+  if (!isActivated() && ids.some(id => !canAccessQid(id))) { openActivationModal(); return; }
+  startWrongPractice(ids, '本卷错题重练');
 }
 
 /* ============================================================
@@ -3221,8 +4000,9 @@ function retryExamWrong(examId){
    ============================================================ */
 function reviewObjectiveCardHTML(q, selected, status, opts){
   opts = opts || {}; selected = Array.isArray(selected) ? selected : [];
+  const ans = effectiveAnswer(q);
   const optsHtml = LETTERS.split('').filter(k => (q.options[k] || '').trim()).map(k => {
-    const isAns = q.type === 'X' ? q.answer.includes(k) : q.answer === k;
+    const isAns = answerKeyList(ans).includes(k);
     const isSel = selected.includes(k);
     let cls = 'review-opt', tag = '';
     if (isAns) { cls += ' correct'; tag = isSel ? '你的选择 · 正确' : '正确答案'; }
@@ -3230,11 +4010,13 @@ function reviewObjectiveCardHTML(q, selected, status, opts){
     return '<div class="' + cls + '"><span class="role">' + k + '</span><span style="flex:1;min-width:0">' + esc(q.options[k]) + '</span>' + (tag ? '<span class="tag">' + tag + '</span>' : '') + '</div>';
   }).join('');
   const statusLabel = status === 'correct' ? '回答正确' : status === 'blank' ? '未作答' : '回答错误';
+  const customNote = hasCustomAnswer(q);
+  const editBtn = (opts.editable === false || q.type === 'CASE') ? '' : '<button type="button" class="link-btn review-ans-edit" onclick="openMyAnswerModal(\'' + q.id + '\')">' + ic('edit') + (customNote ? '改我的答案' : '答案有异议？') + '</button>';
   return '<article class="card review-card ' + status + '">' +
     '<div class="review-top"><span class="tbadge t-' + q.type + '">' + esc(TYPE_META[q.type].badge) + '</span><span class="small muted">第' + q.ch + '章 ' + esc(q._ch.title) + ' · 第 ' + q.no + ' 题</span><span class="review-status ' + status + '">' + ic(status === 'correct' ? 'checkCircle' : status === 'blank' ? 'info' : 'xCircle') + statusLabel + '</span></div>' +
     '<div class="review-prompt' + (String(q.prompt).indexOf('\n') >= 0 ? ' pre-line' : '') + '">' + esc(q.prompt) + '</div>' +
     '<div class="review-opts">' + optsHtml + '</div>' +
-    '<div class="review-answer-row"><span>正确答案 <b>' + ansStr(q.answer) + '</b></span><span>·</span><span>你的作答 <b>' + (selected.length ? selected.join('、') : '未作答') + '</b></span>' + '</div>' +
+    '<div class="review-answer-row"><span>正确答案 <b>' + ansStr(ans) + '</b></span>' + (customNote ? '<span class="my-ans-chip">我的答案</span>' : '') + '<span>·</span><span>你的作答 <b>' + (selected.length ? selected.join('、') : '未作答') + '</b></span>' + editBtn + '</div>' +
   '</article>';
 }
 function reviewCaseCardHTML(q, info, opts){
@@ -3263,6 +4045,8 @@ function selfAssessExamCase(examId, idx, ok){
 }
 function examResultHTML(examId){
   const ex = store.exams.find(e => e.id === examId); if (!ex) return '';
+  const resultQids = [...(ex.items || []).map(it => it.qid), ...(ex.cases || []).map(c => c.qid)];
+  if (!canAccessQids(resultQids)) return lockedSessionHTML('result');
   const wrongIds = examResultWrongIds(ex);
   const cs = examCaseSelfCount(ex);
   const score = ex.score;
@@ -3317,6 +4101,502 @@ function examResultHTML(examId){
 }
 
 /* ============================================================
+   Admin activation codes
+   ============================================================ */
+function setAdminMsg(text, kind){
+  const el = document.getElementById('adminMsg');
+  if (!el) return;
+  el.textContent = text || '';
+  el.className = 'auth-msg' + (kind ? ' ' + kind : '');
+  el.style.display = text ? '' : 'none';
+}
+function setAdminBusy(busy){
+  adminBusy = !!busy;
+  const g = document.getElementById('adminGenBtn'), l = document.getElementById('adminListBtn');
+  if (g) { g.disabled = adminBusy; }
+  if (l) { l.disabled = adminBusy; }
+}
+function adminCodesHTML(rows, title){
+  if (!rows || !rows.length) return '<div class="admin-empty">' + ic('info') + '<span>' + esc(title) + '：暂时没有记录。</span></div>';
+  return '<div class="admin-result-head"><b>' + esc(title) + '</b><button class="btn btn-soft btn-xs" onclick="adminCopyCodes()">' + ic('copy') + '复制全部</button></div>' +
+    '<div class="admin-code-list">' + rows.map(r => {
+      const code = r.out_code || r.code || '';
+      const note = r.out_note || r.note || '';
+      const dt = r.out_created_at || r.created_at || '';
+      return '<div class="admin-code-row"><code>' + esc(code) + '</code><span class="admin-code-meta">' + (note ? esc(note) + ' · ' : '') + (dt ? esc(String(dt).slice(0, 10)) : '') + '</span></div>';
+    }).join('') + '</div>';
+}
+function renderAdminResult(rows, title){
+  adminResultCodes = (rows || []).map(r => r.out_code || r.code || '').filter(Boolean);
+  const box = document.getElementById('adminResult');
+  if (box) box.innerHTML = adminCodesHTML(rows, title);
+}
+async function adminCopyCodes(){
+  if (!adminResultCodes.length) return;
+  const ok = await copyText(adminResultCodes.join('\n'));
+  toast(ok ? '已复制 ' + adminResultCodes.length + ' 个激活码' : '复制失败，请手动选择复制', ok ? 'ok' : 'warn');
+}
+function openAdminCodesModal(){
+  if (!auth) {
+    sync.notice = '请先登录你的学习账号，再进入激活码管理。';
+    ui.authMode = 'login';
+    openAccountModal();
+    return;
+  }
+  openModal(
+    '<div class="modal-head"><div><div class="eyebrow">管理员工具</div><h3>激活码管理</h3><p>一人一码，每个激活码只能绑定一个学习账号；使用者登录后输入即可永久解锁全部章节。</p></div>' +
+    '<button class="modal-close" onclick="closeModal()" aria-label="关闭">' + ic('close') + '</button></div>' +
+    '<div class="admin-rule">' + ic('info') + '<span>激活码不显示在普通页面，使用者看不到列表。生成后把单个码发给对方；对方激活后，手机和电脑登录同一账号自动生效。</span></div>' +
+    '<div class="auth-form">' +
+      '<div class="auth-field"><label for="adminSecret">管理员口令</label><input id="adminSecret" type="password" autocomplete="off" placeholder="JKGL-XXXX-XXXX-XXXX-XXXX" value="' + esc(adminKeyCache) + '"></div>' +
+      '<div class="admin-gen-row">' +
+        '<div class="auth-field"><label for="adminCount">生成数量</label><input id="adminCount" type="number" inputmode="numeric" min="1" max="50" value="5"></div>' +
+        '<div class="auth-field"><label for="adminNote">备注（可选）</label><input id="adminNote" type="text" maxlength="40" placeholder="例如：第一批"></div>' +
+      '</div>' +
+      '<div class="admin-actions">' +
+        '<button type="button" class="btn btn-primary" id="adminGenBtn" onclick="adminGenerateCodes()">' + ic('key') + '生成激活码</button>' +
+        '<button type="button" class="btn btn-soft" id="adminListBtn" onclick="adminListCodes()">' + ic('eye') + '查看未使用的码</button>' +
+      '</div>' +
+    '</div>' +
+    '<div class="auth-msg" id="adminMsg" role="alert" style="display:none"></div>' +
+    '<div class="admin-result" id="adminResult"></div>',
+    { kind: 'adminCodes', wide: true }
+  );
+}
+async function adminFetch(path, body, okTitle){
+  if (adminBusy) return;
+  const secretEl = document.getElementById('adminSecret');
+  const secret = String((secretEl && secretEl.value) || '').trim();
+  if (!secret) { setAdminMsg('请输入管理员口令', 'error'); return; }
+  setAdminMsg('');
+  setAdminBusy(true);
+  try {
+    const rows = await cloudAuthed('/rest/v1/rpc/' + path, { method: 'POST', body: Object.assign({ p_secret: secret }, body || {}) });
+    adminKeyCache = secret;
+    const list = Array.isArray(rows) ? rows : [];
+    renderAdminResult(list, okTitle(list.length));
+  } catch (err) {
+    if (err && err.expired) return;
+    setAdminMsg(friendlyCloudError(err), 'error');
+  } finally {
+    setAdminBusy(false);
+  }
+}
+async function adminGenerateCodes(){
+  const countEl = document.getElementById('adminCount');
+  const noteEl = document.getElementById('adminNote');
+  let count = parseInt((countEl && countEl.value) || '5', 10);
+  if (!Number.isFinite(count) || count < 1) count = 1;
+  if (count > 50) count = 50;
+  const note = String((noteEl && noteEl.value) || '').trim();
+  await adminFetch('jinkui_admin_generate_codes', { p_count: count, p_note: note || null }, n => '本次新生成 ' + n + ' 个激活码');
+}
+async function adminListCodes(){
+  await adminFetch('jinkui_admin_list_codes', { p_only_unused: true }, n => '当前未使用的激活码（' + n + ' 个）');
+}
+
+/* ============================================================
+   Admin user data
+   ============================================================ */
+function openAdminHubModal(){
+  if (!auth) {
+    sync.notice = '请先登录你的学习账号，再进入管理控制台。';
+    ui.authMode = 'login';
+    openAccountModal();
+    return;
+  }
+  openModal(
+    '<div class="modal-head"><div><div class="eyebrow">管理员工具</div><h3>管理控制台</h3><p>普通用户页面不显示这个入口；进入后仍需输入管理员口令。</p></div>' +
+    '<button class="modal-close" onclick="closeModal()" aria-label="关闭">' + ic('close') + '</button></div>' +
+    '<div class="data-actions">' +
+      '<button class="btn btn-soft btn-block" onclick="closeModal();openAdminUsersModal()">' + ic('user') + '用户数据</button>' +
+      '<button class="btn btn-soft btn-block" onclick="closeModal();openAdminCodesModal()">' + ic('key') + '激活码管理</button>' +
+    '</div>' +
+    '<p class="small muted" style="margin:11px 0 0;line-height:1.7">关闭后会清除当前加载的数据和口令缓存。</p>',
+    { kind: 'adminHub' }
+  );
+}
+function adminResetUsersState(){
+  adminKeyCache = '';
+  adminUsersState = { stage:'gate', loading:false, error:'', summary:null, users:[], query:'', filter:'all', detail:null, detailUserId:'', detailError:'' };
+}
+function fmtAdminDate(ts){
+  if (!ts) return '—';
+  const d = new Date(ts);
+  if (isNaN(d.getTime())) return '—';
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+}
+function adminTotalQuestions(){
+  return BANK.chapters.reduce((n, c) => n + ((c.questions && c.questions.length) || 0), 0);
+}
+function openAdminUsersModal(){
+  if (!auth) {
+    sync.notice = '请先登录你的学习账号，再查看用户数据。';
+    ui.authMode = 'login';
+    openAccountModal();
+    return;
+  }
+  adminResetUsersState();
+  openModal(
+    '<div class="modal-head"><div><div class="eyebrow">管理员工具</div><h3>用户数据</h3><p>查看注册账号、激活状态、章节进度、错题和模考记录。只有输入正确管理员口令后才会从服务器读取。</p></div>' +
+    '<button class="modal-close" onclick="closeModal()" aria-label="关闭">' + ic('close') + '</button></div>' +
+    '<div id="adminUsersBody">' + adminUsersBodyHTML() + '</div>',
+    { kind: 'adminUsers', xwide: true }
+  );
+}
+function adminUsersGateHTML(){
+  return '<div class="admin-rule">' + ic('lock') + '<span>用户数据里包含注册邮箱、学习进度和错题记录。口令只在本次打开期间保存在内存里，关闭弹窗后就会清除。</span></div>' +
+    '<div class="auth-form">' +
+      '<div class="auth-field"><label for="adminUsersSecret">管理员口令</label><input id="adminUsersSecret" type="password" autocomplete="off" placeholder="JKGL-XXXX-XXXX-XXXX-XXXX" value="' + esc(adminKeyCache) + '"></div>' +
+      '<button type="button" class="btn btn-primary btn-block" id="adminUsersLoadBtn" onclick="adminLoadOverview()">' + ic('eye') + '查看用户数据</button>' +
+    '</div>' +
+    '<div class="auth-msg" id="adminUsersGateMsg" role="alert" style="display:none;margin-top:11px"></div>' +
+    '<p class="small muted" style="margin:11px 0 0;line-height:1.7">普通用户没有这个入口权限，也读不到别人的学习记录；这里仅用于你自己查看网站使用情况。</p>';
+}
+function adminUsersBodyHTML(){
+  if (adminUsersState.stage === 'gate') return adminUsersGateHTML();
+  if (adminUsersState.stage === 'detail') return adminUserDetailHTML();
+  return adminUsersOverviewHTML();
+}
+function rerenderAdminUsersBody(){
+  const el = document.getElementById('adminUsersBody');
+  if (!el) return;
+  el.innerHTML = adminUsersBodyHTML();
+}
+function setAdminUsersGateMsg(text, kind){
+  const el = document.getElementById('adminUsersGateMsg');
+  if (!el) return;
+  el.textContent = text || '';
+  el.className = 'auth-msg' + (kind ? ' ' + kind : '');
+  el.style.display = text ? '' : 'none';
+}
+function setAdminUsersGateBusy(busy){
+  const btn = document.getElementById('adminUsersLoadBtn');
+  if (!btn) return;
+  btn.disabled = !!busy;
+  btn.innerHTML = busy ? '正在验证并读取…' : (ic('eye') + '查看用户数据');
+}
+async function adminLoadOverview(){
+  if (adminUsersState.loading) return;
+  const input = document.getElementById('adminUsersSecret');
+  const secret = String((input && input.value) || adminKeyCache || '').trim();
+  if (!secret) { setAdminUsersGateMsg('请输入管理员口令', 'error'); return; }
+  adminUsersState.loading = true;
+  setAdminUsersGateMsg('', '');
+  setAdminUsersGateBusy(true);
+  try {
+    const res = await cloudAuthed('/rest/v1/rpc/jinkui_admin_overview', { method: 'POST', body: { p_secret: secret } });
+    if (!auth || ui.modalKind !== 'adminUsers') return;
+    adminKeyCache = secret;
+    adminUsersState.summary = (res && res.summary) || {};
+    adminUsersState.users = res && Array.isArray(res.users) ? res.users : [];
+    adminUsersState.stage = 'overview';
+    adminUsersState.error = '';
+    adminUsersState.detail = null;
+    adminUsersState.detailUserId = '';
+    adminUsersState.detailError = '';
+    rerenderAdminUsersBody();
+  } catch (err) {
+    if (err && err.expired) return;
+    if (ui.modalKind !== 'adminUsers') return;
+    setAdminUsersGateMsg(friendlyCloudError(err), 'error');
+  } finally {
+    adminUsersState.loading = false;
+    if (ui.modalKind === 'adminUsers' && adminUsersState.stage === 'gate') setAdminUsersGateBusy(false);
+  }
+}
+async function adminRefreshOverview(){
+  if (!adminKeyCache) { adminUsersState.stage = 'gate'; rerenderAdminUsersBody(); return; }
+  const btn = document.getElementById('adminUsersRefreshBtn');
+  if (btn) { btn.disabled = true; btn.innerHTML = ic('sync') + '刷新中…'; }
+  try {
+    const res = await cloudAuthed('/rest/v1/rpc/jinkui_admin_overview', { method: 'POST', body: { p_secret: adminKeyCache } });
+    if (!auth || ui.modalKind !== 'adminUsers') return;
+    adminUsersState.summary = (res && res.summary) || {};
+    adminUsersState.users = res && Array.isArray(res.users) ? res.users : [];
+    adminUsersState.stage = 'overview';
+    adminUsersState.detail = null;
+    adminUsersState.detailUserId = '';
+    adminUsersState.detailError = '';
+    rerenderAdminUsersBody();
+    toast('用户数据已刷新', 'ok');
+  } catch (err) {
+    if (err && err.expired) return;
+    if (ui.modalKind !== 'adminUsers') return;
+    if (btn) { btn.disabled = false; btn.innerHTML = ic('sync') + '刷新'; }
+    toast('刷新失败：' + friendlyCloudError(err), 'warn');
+  }
+}
+function adminUserFiltered(){
+  const q = String(adminUsersState.query || '').trim().toLowerCase();
+  const f = adminUsersState.filter || 'all';
+  return adminUsersState.users.filter(u => {
+    if (q && !String(u.email || '').toLowerCase().includes(q)) return false;
+    if (f === 'activated' && !u.activated_at) return false;
+    if (f === 'trial' && u.activated_at) return false;
+    if (f === 'active7d' && !u.active_7d) return false;
+    if (f === 'haswrong' && !(Number(u.wrong_active) > 0)) return false;
+    return true;
+  });
+}
+function adminUsersSetQuery(val){
+  adminUsersState.query = String(val || '');
+  const box = document.getElementById('adminUserList');
+  if (box) box.innerHTML = adminUserListHTML();
+  const cnt = document.getElementById('adminUserCount');
+  if (cnt) cnt.textContent = adminUserCountText();
+}
+function adminUsersSetFilter(f){
+  adminUsersState.filter = f || 'all';
+  document.querySelectorAll('.admin-filter-chip').forEach(b => b.classList.toggle('active', b.getAttribute('data-filter') === adminUsersState.filter));
+  const box = document.getElementById('adminUserList');
+  if (box) box.innerHTML = adminUserListHTML();
+  const cnt = document.getElementById('adminUserCount');
+  if (cnt) cnt.textContent = adminUserCountText();
+}
+function adminUserCountText(){
+  const list = adminUserFiltered();
+  return '显示 ' + list.length + ' / 共 ' + adminUsersState.users.length + ' 人';
+}
+function adminUserListHTML(){
+  const list = adminUserFiltered();
+  const totalQ = adminTotalQuestions();
+  if (!adminUsersState.users.length) return '<div class="admin-empty">' + ic('info') + '<span>还没有注册账号。</span></div>';
+  if (!list.length) return '<div class="admin-empty">' + ic('info') + '<span>没有符合筛选条件的账号。</span></div>';
+  return list.map(u => {
+    const answered = Number(u.answered_count) || 0;
+    const attempts = Number(u.attempts) || 0;
+    const acc = attempts ? Math.round((Number(u.correct) || 0) / attempts * 100) : 0;
+    const wrong = Number(u.wrong_active) || 0;
+    const activeTag = u.active_today ? '<span class="chip ok">今日活跃</span>' : (u.active_7d ? '<span class="chip">近7日活跃</span>' : '');
+    return '<div class="admin-user-row">' +
+      '<div class="admin-user-main">' +
+        '<div class="admin-user-line"><b class="admin-user-email">' + esc(u.email || '未设置邮箱') + '</b>' +
+          '<span class="chip ' + (u.activated_at ? 'ok' : '') + '">' + (u.activated_at ? '已激活' : '试用中') + '</span>' + activeTag + '</div>' +
+        '<div class="admin-user-meta">注册 ' + esc(fmtAdminDate(u.registered_at)) + ' · 最近学习 ' + esc(fmtAdminDate(u.progress_updated_at)) + '</div>' +
+      '</div>' +
+      '<div class="admin-user-nums"><span><b>' + answered + '</b> / ' + totalQ + ' 已练</span><span><b>' + acc + '%</b> 正确率</span><span><b>' + wrong + '</b> 错题</span></div>' +
+      '<button class="btn btn-soft btn-xs" onclick="adminOpenUserDetail(\'' + esc(u.user_id) + '\')">查看' + ic('chevronRight') + '</button>' +
+    '</div>';
+  }).join('');
+}
+function adminChapterRowsHTML(rows){
+  return '<div class="admin-chapters">' + rows.map(r =>
+    '<div class="admin-chapter-row">' +
+      '<div class="admin-chapter-name"><b>' + esc(r.label) + '</b><span>' + esc(r.title) + '</span></div>' +
+      '<div class="admin-bar"><i style="width:' + r.pct + '%"></i></div>' +
+      '<div class="admin-chapter-val"><b>' + r.pct + '%</b><span>' + esc(r.note) + '</span></div>' +
+    '</div>'
+  ).join('') + '</div>';
+}
+function adminUsersOverviewHTML(){
+  const s = adminUsersState, sum = s.summary || {};
+  const total = Number(sum.total_users) || 0;
+  const activated = Number(sum.activated_users) || 0;
+  const todayActive = Number(sum.today_active) || 0;
+  const weekActive = Number(sum.active_7d) || 0;
+  const totalAttempts = Number(sum.total_attempts) || 0;
+  const totalCorrect = Number(sum.total_correct) || 0;
+  const totalAnswered = Number(sum.total_answered) || 0;
+  const loaded = s.users.length;
+  const totalQ = adminTotalQuestions();
+  const accuracy = totalAttempts ? Math.round(totalCorrect / totalAttempts * 100) : 0;
+  const actRate = total ? Math.round(activated / total * 100) : 0;
+  const overallDone = s.users.reduce((n, u) => n + (Number(u.answered_count) || 0), 0);
+  const overallPct = (loaded && totalQ) ? Math.round(overallDone / (loaded * totalQ) * 100) : 0;
+  const countAct = s.users.filter(u => u.activated_at).length;
+  const countTrial = s.users.filter(u => !u.activated_at).length;
+  const countWeek = s.users.filter(u => u.active_7d).length;
+  const countWrong = s.users.filter(u => Number(u.wrong_active) > 0).length;
+  const filters = [
+    ['all', '全部 ' + loaded],
+    ['activated', '已激活 ' + countAct],
+    ['trial', '试用中 ' + countTrial],
+    ['active7d', '近7日活跃 ' + countWeek],
+    ['haswrong', '有错题 ' + countWrong]
+  ];
+
+  const cards = '<div class="admin-stat-grid">' +
+    '<div class="admin-stat-card"><b>' + total + '</b><span>注册账号</span><small>' + (sum.limited ? '仅载入最近 ' + loaded + ' 个' : '全部已载入') + '</small></div>' +
+    '<div class="admin-stat-card"><b>' + activated + '</b><span>已激活账号</span><small>激活率 ' + actRate + '%</small></div>' +
+    '<div class="admin-stat-card"><b>' + todayActive + '</b><span>今日活跃</span><small>近7日 ' + weekActive + ' 人</small></div>' +
+    '<div class="admin-stat-card"><b>' + totalAnswered + '</b><span>累计已练题目</span><small>作答 ' + totalAttempts + ' 次 · 正确率 ' + accuracy + '%</small></div>' +
+  '</div>';
+
+  const chapters = '<section class="admin-panel">' +
+    '<div class="admin-panel-head"><h4>' + ic('book') + '章节平均完成率 <span class="admin-count">全站 ' + overallPct + '%</span></h4>' +
+    '<span class="admin-sub">按当前载入的 ' + loaded + ' 个账号计算：账号在该章练过的不同题目数 ÷（账号数 × 章节题量）</span></div>' +
+    adminChapterRowsHTML(BANK.chapters.map(c => {
+      let done = 0;
+      s.users.forEach(u => { done += Number((u.done_by_chapter || {})[c.id]) || 0; });
+      const denom = loaded * ((c.questions && c.questions.length) || 0);
+      return { label: '第' + c.num + '章', title: c.title, pct: denom ? Math.round(done / denom * 100) : 0, note: done + ' 题次' };
+    })) +
+  '</section>';
+
+  const users = '<section class="admin-panel">' +
+    '<div class="admin-panel-head"><h4>' + ic('user') + '用户列表 <span class="admin-count" id="adminUserCount">' + adminUserCountText() + '</span></h4>' +
+      '<div class="admin-user-tools"><input class="admin-search" id="adminUserSearch" type="search" placeholder="搜索邮箱…" value="' + esc(s.query) + '" oninput="adminUsersSetQuery(this.value)">' +
+      '<button class="btn btn-soft btn-xs" id="adminUsersRefreshBtn" onclick="adminRefreshOverview()">' + ic('sync') + '刷新</button></div></div>' +
+    '<div class="admin-filters">' + filters.map(f => '<button type="button" class="admin-filter-chip' + (s.filter === f[0] ? ' active' : '') + '" data-filter="' + f[0] + '" onclick="adminUsersSetFilter(\'' + f[0] + '\')">' + f[1] + '</button>').join('') + '</div>' +
+    '<div class="admin-user-list" id="adminUserList">' + adminUserListHTML() + '</div>' +
+    '<p class="small muted" style="margin:9px 0 0;line-height:1.65">只显示已注册并开启云同步的账号；没登录的游客记录不会上传，这里看不到。</p>' +
+  '</section>';
+
+  return '<div class="admin-topline"><span>数据更新于 ' + esc(fmtAdminDate(sum.generated_at)) + '</span><span>' + (sum.limited ? '仅显示最近注册的 500 个账号' : '共 ' + total + ' 个账号') + '</span></div>' +
+    cards + chapters + users;
+}
+function computeAdminUserStats(data){
+  const stats = (data && data.stats) || {};
+  const wrong = (data && data.wrong) || {};
+  const exams = Array.isArray(data && data.exams) ? data.exams : [];
+  let answered = 0, attempts = 0, correct = 0, wrongActive = 0, wrongMastered = 0;
+  const byCh = {};
+  BANK.chapters.forEach(c => { byCh[c.id] = { done: 0, total: (c.questions && c.questions.length) || 0 }; });
+  Object.keys(stats).forEach(qid => {
+    const q = QMAP[qid]; if (!q) return;
+    const st = stats[qid] || {};
+    const n = Number(st.attempts) || 0;
+    if (n > 0) {
+      answered++;
+      const key = 'ch' + q.ch;
+      if (byCh[key]) byCh[key].done++;
+    }
+    attempts += n;
+    correct += Number(st.correct) || 0;
+  });
+  Object.keys(wrong).forEach(qid => {
+    if (!QMAP[qid] || !wrong[qid]) return;
+    if (wrong[qid].mastered) wrongMastered++; else wrongActive++;
+  });
+  return { answered, attempts, correct, accuracy: attempts ? Math.round(correct / attempts * 100) : 0, wrongActive, wrongMastered, byCh, exams };
+}
+function adminWrongCardHTML(qid, w){
+  const q = QMAP[qid]; if (!q) return '';
+  const selected = w && w.lastSelected ? String(w.lastSelected) : '';
+  const answerLine = q.type === 'CASE'
+    ? '病例分析 · 对照参考答案自评'
+    : '正确答案 <b>' + esc(ansStr(q.answer)) + '</b>' + (selected ? ' · 上次作答 <b>' + esc(selected) + '</b>' : '');
+  return '<div class="admin-wrong-row">' +
+    '<div class="admin-wrong-top"><span class="tbadge t-' + q.type + '">' + esc(TYPE_META[q.type].badge) + '</span>' +
+      '<span class="admin-wrong-ch">第' + q.ch + '章 · 第' + q.no + '题</span>' +
+      (w && w.mastered ? '<span class="chip ok">已掌握</span>' : '<span class="chip bad">待巩固</span>') +
+      '<span class="admin-wrong-count">错 ' + ((w && w.wrongCount) || 1) + ' 次</span></div>' +
+    '<div class="admin-wrong-prompt">' + esc(trunc(q.prompt, 95)) + '</div>' +
+    '<div class="admin-wrong-answer">' + answerLine + '</div>' +
+  '</div>';
+}
+function adminUserDetailHTML(){
+  const s = adminUsersState;
+  const back = '<button class="btn btn-soft btn-xs admin-back-btn" onclick="adminBackToUsers()">' + ic('arrowLeft') + '返回用户列表</button>';
+  if (s.detailLoading) return back + '<div class="admin-loading">' + ic('clock') + '<span>正在读取学习记录…</span></div>';
+  if (s.detailError) return back + '<div class="auth-msg error" style="display:block">' + esc(s.detailError) + '</div>';
+  const res = s.detail;
+  if (!res || !res.user) return back + '<div class="admin-empty">' + ic('info') + '<span>没有读取到用户详情。</span></div>';
+  const u = res.user || {}, data = res.data || {};
+  const cs = computeAdminUserStats(data);
+  const totalQ = adminTotalQuestions();
+  const donePct = totalQ ? Math.round(cs.answered / totalQ * 100) : 0;
+  const row = s.users.find(x => x.user_id === u.user_id) || {};
+  const activeTag = row.active_today ? '<span class="chip ok">今日活跃</span>' : (row.active_7d ? '<span class="chip">近7日活跃</span>' : '');
+  const wrong = data.wrong || {};
+  const wrongIds = Object.keys(wrong).filter(id => QMAP[id]).sort((a, b) => {
+    const wa = wrong[a] || {}, wb = wrong[b] || {};
+    if (!!wa.mastered !== !!wb.mastered) return wa.mastered ? 1 : -1;
+    return (wb.lastAt || 0) - (wa.lastAt || 0);
+  });
+  const activeWrong = wrongIds.filter(id => !(wrong[id] && wrong[id].mastered));
+  const masteredWrong = wrongIds.filter(id => wrong[id] && wrong[id].mastered);
+  const activeShown = activeWrong.slice(0, 50);
+  let wrongHTML = '';
+  if (!wrongIds.length) {
+    wrongHTML = '<div class="admin-empty">' + ic('checkCircle') + '<span>这个账号还没有错题记录。</span></div>';
+  } else {
+    wrongHTML = '<div class="admin-wrong-list">' + activeShown.map(id => adminWrongCardHTML(id, wrong[id])).join('') +
+      (activeWrong.length > activeShown.length ? '<div class="admin-more-note">只显示最近 50 道待巩固错题，共 ' + activeWrong.length + ' 道。</div>' : '') +
+      '</div>';
+    if (masteredWrong.length) {
+      wrongHTML += '<details class="admin-details"><summary><span>已掌握错题（' + masteredWrong.length + ' 道）</span>' + ic('chevronDown') + '</summary><div class="admin-wrong-list" style="margin-top:8px">' +
+        masteredWrong.slice(0, 80).map(id => adminWrongCardHTML(id, wrong[id])).join('') + '</div></details>';
+    }
+  }
+  const exams = cs.exams.slice(0, 8);
+  const examHTML = exams.length ? '<div class="admin-exam-list">' + exams.map(ex => {
+    const total = Number(ex.total) || 0;
+    const right = Number(ex.correctCount) || 0;
+    const wrongN = Number(ex.wrongCount) || 0;
+    const blank = Number(ex.blankCount) || 0;
+    const score = ex.score == null ? '自评' : (Number(ex.score) + ' 分');
+    return '<div class="admin-exam-row"><div class="admin-exam-main"><b>' + esc(fmtAdminDate(ex.date)) + '</b><span>共 ' + total + ' 题 · 对 ' + right + ' · 错 ' + wrongN + (blank ? ' · 未答 ' + blank : '') + '</span></div><div class="admin-exam-score">' + esc(score) + '</div></div>';
+  }).join('') + '</div>' : '<div class="admin-empty">' + ic('exam') + '<span>这个账号还没有交卷记录。</span></div>';
+
+  const meta = '<div class="admin-detail-meta">注册 ' + esc(fmtAdminDate(u.registered_at)) +
+    ' · 最近登录 ' + esc(fmtAdminDate(u.last_sign_in_at)) +
+    ' · 最近学习 ' + esc(fmtAdminDate(u.progress_updated_at)) +
+    (u.activated_at
+      ? '<br>已激活：' + esc(fmtAdminDate(u.activated_at)) + (u.code ? ' · 激活码 <code class="admin-detail-code">' + esc(u.code) + '</code>' : '')
+      : '<br>未激活：当前只能试用第 1 章') +
+  '</div>';
+
+  const cards = '<div class="admin-stat-grid">' +
+    '<div class="admin-stat-card"><b>' + cs.answered + '</b><span>已练题目 / ' + totalQ + '</span><small>完成率 ' + donePct + '%</small></div>' +
+    '<div class="admin-stat-card"><b>' + cs.attempts + '</b><span>累计作答次数</span><small>正确率 ' + cs.accuracy + '%</small></div>' +
+    '<div class="admin-stat-card"><b>' + cs.wrongActive + '</b><span>待巩固错题</span><small>已掌握 ' + cs.wrongMastered + ' 道</small></div>' +
+    '<div class="admin-stat-card"><b>' + cs.exams.length + '</b><span>模拟考试次数</span><small>保留最近 ' + Math.min(cs.exams.length, 8) + ' 次成绩</small></div>' +
+  '</div>';
+
+  const chapterRows = BANK.chapters.map(c => {
+    const ch = cs.byCh[c.id] || { done: 0, total: (c.questions && c.questions.length) || 0 };
+    return { label: '第' + c.num + '章', title: c.title, pct: ch.total ? Math.round(ch.done / ch.total * 100) : 0, note: ch.done + ' / ' + ch.total + ' 题' };
+  });
+
+  return back +
+    '<div class="admin-detail-head"><div><h4>' + esc(u.email || '未设置邮箱') + '</h4>' +
+      '<div class="admin-detail-tags"><span class="chip ' + (u.activated_at ? 'ok' : '') + '">' + (u.activated_at ? '已激活' : '试用中') + '</span>' + activeTag + '</div></div>' +
+      '<button class="btn btn-soft btn-xs" onclick="adminOpenUserDetail(\'' + esc(u.user_id) + '\')">' + ic('sync') + '刷新</button></div>' +
+    meta + cards +
+    '<section class="admin-panel"><div class="admin-panel-head"><h4>' + ic('book') + '章节进度</h4></div>' + adminChapterRowsHTML(chapterRows) + '</section>' +
+    '<section class="admin-panel"><div class="admin-panel-head"><h4>' + ic('wrong') + '错题本 <span class="admin-count">待巩固 ' + cs.wrongActive + ' · 已掌握 ' + cs.wrongMastered + '</span></h4></div>' + wrongHTML + '</section>' +
+    '<section class="admin-panel"><div class="admin-panel-head"><h4>' + ic('exam') + '模拟考试记录</h4></div>' + examHTML + '</section>';
+}
+async function adminOpenUserDetail(userId){
+  if (!userId) return;
+  if (!adminKeyCache) { adminUsersState.stage = 'gate'; rerenderAdminUsersBody(); return; }
+  adminUsersState.stage = 'detail';
+  adminUsersState.detailUserId = userId;
+  adminUsersState.detail = null;
+  adminUsersState.detailError = '';
+  adminUsersState.detailLoading = true;
+  rerenderAdminUsersBody();
+  const modal = document.querySelector('.modal');
+  if (modal) modal.scrollTop = 0;
+  try {
+    const res = await cloudAuthed('/rest/v1/rpc/jinkui_admin_user_detail', { method: 'POST', body: { p_secret: adminKeyCache, p_user_id: userId } });
+    if (!auth || ui.modalKind !== 'adminUsers' || adminUsersState.detailUserId !== userId) return;
+    adminUsersState.detail = res;
+    adminUsersState.detailLoading = false;
+    rerenderAdminUsersBody();
+  } catch (err) {
+    if (err && err.expired) return;
+    if (ui.modalKind !== 'adminUsers' || adminUsersState.detailUserId !== userId) return;
+    adminUsersState.detailLoading = false;
+    adminUsersState.detail = null;
+    adminUsersState.detailError = friendlyCloudError(err);
+    rerenderAdminUsersBody();
+  }
+}
+function adminBackToUsers(){
+  adminUsersState.stage = 'overview';
+  adminUsersState.detail = null;
+  adminUsersState.detailUserId = '';
+  adminUsersState.detailError = '';
+  adminUsersState.detailLoading = false;
+  rerenderAdminUsersBody();
+  const modal = document.querySelector('.modal');
+  if (modal) modal.scrollTop = 0;
+}
+
+/* ============================================================
    Data management
    ============================================================ */
 function openDataModal(){
@@ -3356,6 +4636,7 @@ function importData(input){
         const base = blankStore();
         store = Object.assign(base, data);
         store.stats = data.stats || {}; store.wrong = data.wrong || {}; store.daily = data.daily || {}; store.exams = Array.isArray(data.exams) ? data.exams.filter(e => e && e.id && Array.isArray(e.items)) : [];
+        store.customAnswers = normalizeCustomAnswers(data.customAnswers);
         store.activePractice = null; store.activeExam = null;
         save(); overwriteCloudAfterLocalChange(); closeModal(); render(); toast('学习记录已恢复', 'ok');
       }, true);
@@ -3384,7 +4665,7 @@ document.addEventListener('keydown', e => {
   if (ui.modalOpen) return;
   const route = parseHash();
   if (route.name === 'practice') {
-    const s = store.activePractice; if (!s || s.finished) return;
+    const s = store.activePractice; if (!s || s.finished || !canAccessQids(s.qids)) return;
     const q = QMAP[s.qids[s.idx]], res = s.answers[q.id];
     const k = e.key.toLowerCase();
     let letter = null;
@@ -3404,7 +4685,7 @@ document.addEventListener('keydown', e => {
     if (e.key === 'ArrowLeft' && s.idx > 0) { e.preventDefault(); prevPractice(); return; }
     if (e.key === 'ArrowRight' && res) { e.preventDefault(); nextPractice(); return; }
   } else if (route.name === 'exam-run') {
-    const ex = store.activeExam; if (!ex) return;
+    const ex = store.activeExam; if (!ex || !canAccessQids(ex.qids)) return;
     const q = QMAP[ex.qids[ex.idx]];
     const k = e.key.toLowerCase();
     let letter = null;
@@ -3422,6 +4703,7 @@ document.addEventListener('keydown', e => {
 if (!location.hash) location.hash = '#/home';
 render();
 initCloud();
+
 </script>
 </body>
 </html>
