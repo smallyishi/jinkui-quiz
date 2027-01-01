@@ -369,7 +369,7 @@ body.modal-open{overflow:hidden}
 .stat-inline.bad{background:var(--bad-bg);color:var(--bad)}
 .progress-line{height:6px;border-radius:99px;background:#e8e0d1;overflow:hidden;margin-bottom:19px}
 .progress-line>i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#c9a15d,#2b7561);transition:width .32s ease}
-.practice-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;align-items:start;max-width:960px;margin:0 auto}
+.practice-layout{display:grid;grid-template-columns:minmax(0,1fr) 356px;gap:22px;align-items:start}
 .practice-main{min-width:0}
 .q-card{
   position:relative;display:flex;flex-direction:column;min-height:430px;padding:27px 32px 24px;
@@ -448,6 +448,10 @@ body.modal-open{overflow:hidden}
 .kbd-hint{display:flex;align-items:center;gap:5px;font-size:11px;color:#9d978a;flex-wrap:wrap;justify-content:center}
 .kbd{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:20px;padding:0 5px;border-radius:5px;border:1px solid #ddd3c2;background:#faf5eb;color:#7a7466;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;line-height:1}
 .q-nav-btns{display:flex;gap:8px;align-items:center;flex:none}
+.nav-mode-row{display:none}
+.nav-mode-switch{display:inline-flex;gap:2px;padding:2px;border-radius:9px;background:#ece3d3}
+.nav-mode-switch button{height:26px;padding:0 10px;border-radius:7px;font-size:11.5px;font-weight:600;color:var(--muted);line-height:1}
+.nav-mode-switch button.on{background:#fffdf8;color:var(--pine);box-shadow:0 2px 7px rgba(40,45,35,.1)}
 
 /* ===== AI dock ===== */
 .ai-backdrop{display:none}
@@ -497,11 +501,9 @@ body.modal-open{overflow:hidden}
   font-size:11px;line-height:1.65;white-space:pre-wrap;word-break:break-word;max-height:180px;overflow:auto;
 }
 .ai-credit{font-size:10.5px;line-height:1.55;color:#9c9588;text-align:center;margin-top:0}
-.ai-fab{
-  display:none;position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:50;height:44px;padding:0 15px;border-radius:99px;
-  align-items:center;gap:6px;background:var(--pine);color:#fffdf5;font-size:13px;font-weight:700;box-shadow:0 10px 26px rgba(20,50,42,.28);
-}
-.ai-fab svg{width:17px;height:17px}
+.ai-inline{display:none}
+.ai-inline svg{width:16px;height:16px}
+.ai-inline.active{background:var(--pine);border-color:var(--pine);color:#fffdf6}
 
 /* ===== Wrong book ===== */
 .wrong-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:15px}
@@ -918,8 +920,20 @@ label.btn{display:inline-flex}
   .ai-backdrop{display:block;position:fixed;inset:0;z-index:90;background:rgba(12,28,23,.46);opacity:0;pointer-events:none;transition:opacity .2s}
   body.ai-open .ai-backdrop{opacity:1;pointer-events:auto}
   body.ai-open{overflow:hidden}
-  .ai-fab{display:inline-flex}
-  .ai-fab.hidden{display:none}
+  .ai-inline{display:inline-flex}
+  .nav-mode-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 2px 12px;min-height:30px}
+  .progress-line + .nav-mode-row{margin-top:-8px}
+  .exam-top + .nav-mode-row{margin-top:-2px}
+  .nav-mode-label{font-size:11px;font-weight:700;letter-spacing:.5px;color:#817667;flex:none}
+  .nav-mode-hint{font-size:11px;color:var(--muted);line-height:1.5;min-width:0}
+  html.nav-swipe #qCard,html.nav-swipe .exam-card{touch-action:pan-y}
+  html.nav-swipe .kbd-hint,html.nav-swipe .nav-prev-btn,html.nav-swipe .nav-next-btn{display:none!important}
+  html.nav-swipe .practice-q-nav{display:flex;justify-content:center}
+  html.nav-swipe .practice-q-nav .q-nav-btns{display:flex;width:100%;justify-content:center}
+  html.nav-swipe .practice-q-nav .ai-inline{flex:1}
+  html.nav-swipe .exam-q-nav{justify-content:center}
+  html.nav-swipe .exam-q-nav .q-nav-btns{display:flex;width:100%;justify-content:center}
+  html.nav-swipe .exam-q-nav .q-nav-btns .btn{flex:1}
 }
 @media (max-width:1150px){
   .only-mobile{display:inline-flex!important}
@@ -1019,7 +1033,9 @@ label.btn{display:inline-flex}
   .setup-types{grid-template-columns:minmax(0,1fr)}
   .setup-row{grid-template-columns:minmax(0,1fr);gap:11px}
   .data-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .ai-fab{bottom:calc(16px + env(safe-area-inset-bottom))}
+  .practice-q-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .practice-q-nav .q-nav-btns{display:contents}
+  .practice-q-nav .btn{width:100%;min-width:0;padding:0 8px}
 }
 @media (max-width:430px){
   .topbar{padding:9px 13px}
@@ -2343,7 +2359,7 @@ function doSignOut(){
   sync.queued = null; sync.status = 'off'; sync.error = ''; sync.notice = ''; sync.lastSyncAt = 0;
   ui.authMode = 'login';
   store = blankStore();
-
+  ui.aiOpen = false; ui.aiDraft = ''; ui.aiQuick = null;
   closeModal();
   render();
   toast('已退出登录，云端记录已保留');
@@ -2437,12 +2453,35 @@ function recordAttempt(qid, correct, opts){
    ============================================================ */
 const ADMIN_ROUTE = 'jkgl-manage-7b2e';
 let ui = {
-  route: null, routeName: 'home', 
+  route: null, routeName: 'home', aiOpen: false, aiDraft: '', aiQuick: null,
   sidebarOpen: false, modalOpen: false, modalKind: '', _confirm: null,
   setup: null, examSetup: null, pendingImport: null,
   myAnswerQid: null, myAnswerDraft: null, myAnswerHadCustom: false,
   wrongFilter: { status: 'active', ch: 'all', type: 'all' }
 };
+const NAV_MODE_KEY = 'shanghan_quiz_nav_mode_v1';
+let navMode = (() => {
+  try { return localStorage.getItem(NAV_MODE_KEY) === 'swipe' ? 'swipe' : 'button'; } catch (e) { return 'button'; }
+})();
+function setNavMode(mode){
+  mode = mode === 'swipe' ? 'swipe' : 'button';
+  if (navMode === mode) return;
+  navMode = mode;
+  try { localStorage.setItem(NAV_MODE_KEY, navMode); } catch (e) {}
+  rerender();
+  toast(mode === 'swipe' ? '已切换为滑屏翻题：左滑下一题，右滑上一题' : '已切换为按钮翻题', 'ok');
+}
+function navModeHTML(){
+  const swipe = navMode === 'swipe';
+  return '<div class="nav-mode-row">' +
+    '<span class="nav-mode-label">翻题方式</span>' +
+    '<div class="nav-mode-switch" role="group" aria-label="翻题方式">' +
+      '<button type="button" class="' + (!swipe ? 'on' : '') + '" onclick="setNavMode(\'button\')" aria-pressed="' + (!swipe ? 'true' : 'false') + '">点按钮</button>' +
+      '<button type="button" class="' + (swipe ? 'on' : '') + '" onclick="setNavMode(\'swipe\')" aria-pressed="' + (swipe ? 'true' : 'false') + '">滑屏</button>' +
+    '</div>' +
+    '<span class="nav-mode-hint">' + (swipe ? '左滑下一题 · 右滑上一题' : '点击下方按钮切题') + '</span>' +
+  '</div>';
+}
 function parseHash(){
   const raw = location.hash.replace(/^#\/?/, '');
   const parts = raw.split('/').filter(Boolean);
@@ -2620,6 +2659,7 @@ function renderTopbar(route){
         '<div class="top-stat">正确率 <b>' + ov.accuracy + '%</b></div>' +
         accessChipHTML() +
         accountChipHTML() +
+        (route.name === 'practice' ? '<button id="topAiBtn" class="btn btn-soft top-ai js-ai-toggle' + (ui.aiOpen ? ' active' : '') + '" onclick="toggleAi()">' + ic('sparkles') + '<span>AI 解析</span></button>' : '') +
       '</div>' +
     '</header>';
 }
@@ -2654,6 +2694,8 @@ function render(){
     route.name = 'exam'; route.param = '';
   }
   ui.route = route; ui.routeName = route.name;
+  document.body.classList.toggle('ai-open', route.name === 'practice' && ui.aiOpen);
+  document.documentElement.classList.toggle('nav-swipe', navMode === 'swipe');
   renderSidebar(route);
   renderTopbar(route);
   const view = document.getElementById('view');
@@ -2860,8 +2902,8 @@ function startPractice(scope, types, count, random){
   };
   save();
   closeModal();
-
-
+  ui.aiOpen = window.innerWidth >= 1280;
+  ui.aiDraft = ''; ui.aiQuick = null;
   go('practice');
 }
 function quickStart(n){
@@ -2879,8 +2921,8 @@ function startWrongPractice(ids, title){
     config: { scope: 'wrong', types: null, count: ids.length, random: false }
   };
   save(); closeModal();
-
-
+  ui.aiOpen = window.innerWidth >= 1280;
+  ui.aiDraft = ''; ui.aiQuick = null;
   go('practice');
 }
 
@@ -3116,16 +3158,22 @@ function practiceHTML(){
     '</div>' +
   '</div>' +
   '<div class="progress-line"><i style="width:' + progress + '%"></i></div>' +
+  navModeHTML() +
   '<div class="practice-layout">' +
     '<div class="practice-main">' +
       '<article class="q-card" id="qCard">' + practiceQuestionInner(q, res, s) + '</article>' +
-      '<div class="q-nav">' +
-        '<button class="btn btn-soft btn-sm" onclick="prevPractice()" ' + (s.idx === 0 ? 'disabled' : '') + '>' + ic('arrowLeft') + '上一题</button>' +
+      '<div class="q-nav practice-q-nav">' +
+        '<button class="btn btn-soft btn-sm nav-prev-btn" onclick="prevPractice()" ' + (s.idx === 0 ? 'disabled' : '') + '>' + ic('arrowLeft') + '上一题</button>' +
         '<div class="kbd-hint"><span class="kbd">A</span>–<span class="kbd">E</span> 选择 <span style="margin:0 4px">·</span> <span class="kbd">Enter</span> ' + (q.type === 'CASE' ? '对照 / 下一题' : '提交 / 下一题') + '</div>' +
-        '<button class="btn btn-primary btn-sm" id="nextBtn" onclick="nextPractice()" ' + (canGoNext(q, res) ? '' : 'disabled') + '>' + (s.idx === s.qids.length - 1 ? '完成练习' : '下一题') + ic('arrowRight') + '</button>' +
+        '<div class="q-nav-btns">' +
+          '<button class="btn btn-soft btn-sm ai-inline js-ai-toggle' + (ui.aiOpen ? ' active' : '') + '" id="practiceAiBtn" onclick="toggleAi()" aria-label="打开或收起 AI 解析小窗">' + ic('sparkles') + '<span>AI 解析</span></button>' +
+          '<button class="btn btn-primary btn-sm nav-next-btn" id="nextBtn" onclick="nextPractice()" ' + (canGoNext(q, res) ? '' : 'disabled') + '>' + (s.idx === s.qids.length - 1 ? '完成练习' : '下一题') + ic('arrowRight') + '</button>' +
+        '</div>' +
       '</div>' +
     '</div>' +
-  '</div>';
+    aiDockHTML(q, res) +
+  '</div>' +
+  '<div class="ai-backdrop" onclick="closeAi()"></div>';
 }
 function practiceQuestionInner(q, res, s){
   const answered = typeof res === 'object' && typeof res.correct === 'boolean';
@@ -3426,12 +3474,13 @@ function selfAssessCase(ok){
 }
 function exitPractice(){
   save();
+  if (window.innerWidth < 1280) setAiOpen(false);
   go('chapters');
   toast('进度已保存，可随时继续');
 }
 function prevPractice(){
   const s = store.activePractice; if (!s || s.idx <= 0) return;
-  s.idx--; save(); rerender(); window.scrollTo({ top: 0, behavior: 'smooth' });
+  s.idx--; save(); ui.aiDraft = ''; ui.aiQuick = null; rerender(); window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 function nextPractice(){
   const s = store.activePractice; if (!s) return;
@@ -3441,11 +3490,12 @@ function nextPractice(){
     return;
   }
   if (s.idx >= s.qids.length - 1) { finishPractice(); return; }
-  s.idx++; save(); rerender(); window.scrollTo({ top: 0, behavior: 'smooth' });
+  s.idx++; save(); ui.aiDraft = ''; ui.aiQuick = null; rerender(); window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 function finishPractice(){
   const s = store.activePractice; if (!s) return;
   s.finished = true; s.finishedAt = Date.now(); save();
+  if (window.innerWidth < 1280) setAiOpen(false);
   rerender(); window.scrollTo(0, 0);
 }
 function practiceSummaryHTML(s){
@@ -3491,6 +3541,191 @@ function retryPracticeConfig(){
   const c = s.config;
   if (c && c.scope && c.scope !== 'wrong' && c.types) { startPractice(c.scope, c.types, c.count, c.random); return; }
   openSetup('all');
+}
+
+/* ============================================================
+   AI side panel
+   ============================================================ */
+function setAiOpen(open){
+  ui.aiOpen = !!open;
+  const on = ui.routeName === 'practice' && ui.aiOpen;
+  document.body.classList.toggle('ai-open', on);
+  document.querySelectorAll('.js-ai-toggle').forEach(el => el.classList.toggle('active', ui.aiOpen));
+}
+function toggleAi(){ setAiOpen(!ui.aiOpen); }
+function openAi(){ setAiOpen(true); }
+function closeAi(){ setAiOpen(false); }
+function setAiDraft(v){
+  ui.aiDraft = v; ui.aiQuick = null;
+  document.querySelectorAll('.ai-prompt-chip').forEach(el => el.classList.remove('active'));
+  refreshAiPreview();
+}
+function setAiQuick(i){
+  const s = store.activePractice; if (!s || s.finished) return;
+  const q = QMAP[s.qids[s.idx]], res = s.answers[q.id];
+  const prompts = aiQuickPrompts(q);
+  ui.aiDraft = prompts[i] || ''; ui.aiQuick = i;
+  const ta = document.getElementById('aiDraft'); if (ta) { ta.value = ui.aiDraft; ta.focus(); }
+  document.querySelectorAll('.ai-prompt-chip').forEach((el, idx) => el.classList.toggle('active', idx === i));
+  refreshAiPreview();
+}
+function aiQuickPrompts(q){
+  if (q.type === 'CASE') return [
+    '帮我梳理这道病例的辨证思路：先抓主症，再定病位病性，最后落到方证。',
+    '证候分析怎么写更有条理、踩准得分点？请给我一个答题框架。',
+    '这道题最容易混淆的方证怎么鉴别？请做一张简短对比。'
+  ];
+  const a = ansStr(effectiveAnswer(q));
+  if (q.type === 'X') return [
+    '为什么正确答案是' + a + '？请逐项说明每个选项正确或错误的原因。',
+    '做这类多选题时怎么避免漏选？给我一个针对本题的记忆方法。',
+    '把这道题相关的条文、病机和方证串起来讲一讲，方便我记忆。'
+  ];
+  return [
+    '为什么选' + a + '？请逐项说明其他选项错在哪里。',
+    '这道题有什么好记的口诀、对比方法或联想记忆法？',
+    '和这道题容易混淆的方证怎么区分？请帮我做一个简短鉴别。'
+  ];
+}
+function aiChipLabels(q){
+  if (q.type === 'CASE') return ['梳理辨证思路', '证候分析踩分点', '易混方证鉴别'];
+  if (q.type === 'X') return ['逐项说明', '防漏选口诀', '条文方证串联'];
+  return ['逐项辨析', '记忆口诀', '易混鉴别'];
+}
+function practicePromptInfo(q){
+  const s = store.activePractice, res = s.answers[q.id];
+  if (q.type === 'CASE') {
+    if (!res) { const draft = typeof s.pending[q.id] === 'string' ? s.pending[q.id] : ''; return { text: draft || '（尚未填写思路）', status: draft ? '尚未对照答案' : '尚未作答' }; }
+    return { text: res.text || '（未填写文字思路）', status: res.self === true ? '自评答对' : res.self === false ? '自评未答对' : '已看参考答案，尚未自评' };
+  }
+  if (!res) { const pend = Array.isArray(s.pending[q.id]) ? s.pending[q.id] : []; return { selected: pend, status: pend.length ? '已勾选但尚未提交' : '尚未作答' }; }
+  return { selected: res.selected || [], status: res.correct ? '回答正确' : '回答错误' };
+}
+function buildAiPrompt(q, info, draft){
+  info = info || {};
+  const lines = [];
+  lines.push('我在刷《金匮要略》题库，请用通俗、适合考试答题的方式帮我解析。');
+  lines.push('');
+  lines.push('【章节】' + chapterLabel(q));
+  lines.push('【题型】' + TYPE_META[q.type].label);
+  lines.push('【题目】' + q.prompt);
+  if (q.type === 'CASE') {
+    lines.push('【参考答案】');
+    lines.push(q.answerText);
+    lines.push('【我的作答 / 思路】' + (info.text || '未填写') + (info.status ? '（' + info.status + '）' : ''));
+  } else {
+    lines.push('【选项】');
+    LETTERS.split('').filter(k => (q.options[k] || '').trim()).forEach(k => lines.push(k + '．' + q.options[k]));
+    lines.push('【正确答案】' + ansStr(effectiveAnswer(q)) + (hasCustomAnswer(q) ? '（这是我自己改的答案；题库原答案：' + ansStr(q.answer) + '）' : ''));
+    const my = info.selected && info.selected.length ? info.selected.join('、') : (info.selectedText || '未作答');
+    lines.push('【我的作答】' + my + (info.status ? '（' + info.status + '）' : ''));
+  }
+  lines.push('【我的疑问】' + (draft && draft.trim() ? draft.trim() : (q.type === 'CASE' ? '请帮我梳理这道病例的辨证思路、答题得分点和易混方证鉴别。' : '请讲清正确答案的判断依据、其他选项错在哪里，并给一个简短记忆方法。')));
+  lines.push('');
+  if (q.type === 'CASE') lines.push('请按“辨证抓手 → 为什么是此证 → 易混方证鉴别 → 病例分析答题模板”来讲，尽量简洁、适合考试作答。');
+  else lines.push('请先直接回答我的疑问，再补充：① 为什么选这个答案；② 其他选项错在哪里；③ 一个简短记忆点。');
+  return lines.join('\n');
+}
+function refreshAiPreview(){
+  const s = store.activePractice; if (!s || s.finished) return;
+  const q = QMAP[s.qids[s.idx]], res = s.answers[q.id];
+  const pre = document.getElementById('aiPromptPreview');
+  if (pre) pre.textContent = buildAiPrompt(q, practicePromptInfo(q), ui.aiDraft);
+}
+function aiDockHTML(q, res){
+  const prompts = aiQuickPrompts(q), labels = aiChipLabels(q);
+  const chips = labels.map((lab, i) => '<button type="button" class="ai-prompt-chip' + (ui.aiQuick === i ? ' active' : '') + '" onclick="setAiQuick(' + i + ')">' + esc(lab) + '</button>').join('');
+  const preview = buildAiPrompt(q, practicePromptInfo(q), ui.aiDraft);
+  return '<aside class="ai-dock" id="aiDock" aria-label="AI 解析小窗">' +
+    '<div class="ai-head"><div class="ai-logo">' + ic('sparkles') + '</div><div class="ai-title-wrap"><div class="ai-title">AI 解析小窗</div><div class="ai-sub">需要解析时，把当前题带给豆包</div></div><button class="icon-btn" onclick="closeAi()" aria-label="收起解析小窗">' + ic('close') + '</button></div>' +
+    '<div class="ai-body">' +
+      '<div class="ai-context"><span class="ai-dot"></span><span>已同步当前题</span><span class="tbadge t-' + q.type + '">' + esc(TYPE_META[q.type].badge) + '</span><span>第 ' + q.no + ' 题</span></div>' +
+      '<div class="ai-q-preview">' + esc(q.prompt) + '</div>' +
+      '<div class="ai-note">题库网页是离线的，不能直接内置对话。小窗会自动整理好题目、选项、答案和你的作答，复制后打开豆包粘贴，就能继续问我。</div>' +
+      '<div class="ai-label">快速追问</div>' +
+      '<div class="ai-prompts">' + chips + '</div>' +
+      '<div class="ai-label">补充你的疑问 <span class="muted" style="font-weight:500;font-size:10.5px">（可留空）</span></div>' +
+      '<textarea id="aiDraft" class="ai-textarea" placeholder="例如：为什么这里不是桂枝汤证？" oninput="setAiDraft(this.value)">' + esc(ui.aiDraft) + '</textarea>' +
+      '<button type="button" class="btn btn-primary btn-block ai-primary" onclick="askAi()">' + ic('external') + '复制追问并打开豆包</button>' +
+      '<div class="ai-secondary"><button type="button" class="btn btn-soft" onclick="copyAiOnly()">' + ic('copy') + '只复制追问</button><button type="button" class="btn btn-soft" onclick="clearAiDraft()">清空疑问</button></div>' +
+      '<details class="ai-preview"><summary>' + ic('chevronDown') + '查看完整追问内容</summary><pre id="aiPromptPreview">' + esc(preview) + '</pre></details>' +
+      '<div class="ai-credit">追问会带上：题目、选项、正确答案、你的作答情况</div>' +
+    '</div>' +
+  '</aside>';
+}
+function clearAiDraft(){
+  ui.aiDraft = ''; ui.aiQuick = null;
+  const ta = document.getElementById('aiDraft'); if (ta) { ta.value = ''; ta.focus(); }
+  document.querySelectorAll('.ai-prompt-chip').forEach(el => el.classList.remove('active'));
+  refreshAiPreview();
+}
+function openDoubaoWindow(){
+  try { const w = window.open('https://www.doubao.com/chat/', '_blank'); if (w) { try { w.opener = null; } catch (e) {} return true; } } catch (e) {}
+  return false;
+}
+function openDoubaoAndCopy(prompt){
+  // 1) 同步复制在真实点击手势里最稳，且不抢焦点；成功后再打开豆包新标签
+  const syncOk = legacyCopy(prompt);
+  if (syncOk) {
+    const opened = openDoubaoWindow();
+    toast(opened ? '追问已复制，切到豆包粘贴提问即可' : '追问已复制，请手动打开豆包粘贴提问', 'ok');
+    return;
+  }
+  // 2) 退回异步剪贴板：先发起写入（仍在点击手势内），再打开新标签
+  let pending = null;
+  try { if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) pending = navigator.clipboard.writeText(prompt); } catch (e) {}
+  const opened = openDoubaoWindow();
+  if (pending && typeof pending.then === 'function') {
+    pending.then(() => {
+      toast(opened ? '追问已复制，切到豆包粘贴提问即可' : '追问已复制，请手动打开豆包粘贴提问', 'ok');
+    }).catch(() => {
+      legacyCopy(prompt);
+      toast('已打开豆包，请点开“查看完整追问内容”手动复制', 'warn');
+    });
+  } else {
+    legacyCopy(prompt);
+    toast(opened ? '已打开豆包，请点开“查看完整追问内容”手动复制' : '请展开“查看完整追问内容”手动复制', 'warn');
+  }
+}
+function askAi(){
+  const s = store.activePractice; if (!s || s.finished) return;
+  const q = QMAP[s.qids[s.idx]];
+  const prompt = buildAiPrompt(q, practicePromptInfo(q), ui.aiDraft);
+  openDoubaoAndCopy(prompt);
+}
+function copyAiOnly(){
+  const s = store.activePractice; if (!s || s.finished) return;
+  const q = QMAP[s.qids[s.idx]];
+  const prompt = buildAiPrompt(q, practicePromptInfo(q), ui.aiDraft);
+  copyText(prompt).then(ok => toast(ok ? '完整追问已复制，可去豆包粘贴' : '复制失败，请展开“查看完整追问内容”手动复制', ok ? 'ok' : 'warn'));
+}
+function askAiBySource(qid, source, examId){
+  const q = QMAP[qid]; if (!q) return;
+  let info = {}, draft = '';
+  if (source === 'practice') {
+    const s = store.activePractice;
+    if (s && s.qids.includes(qid)) {
+      const res = s.answers[qid];
+      if (q.type === 'CASE') info = { text: res ? (res.text || '未填写') : '未填写', status: res && res.self === true ? '自评答对' : res && res.self === false ? '自评未答对' : '已看参考答案' };
+      else info = { selected: res ? (res.selected || []) : [], status: res ? (res.correct ? '回答正确' : '回答错误') : '未作答' };
+    }
+  } else if (source === 'exam') {
+    const ex = store.exams.find(e => e.id === examId);
+    if (ex) {
+      if (q.type === 'CASE') { const c = ex.cases.find(x => x.qid === qid); info = { text: c && c.text ? c.text : '未填写', status: c && c.self === true ? '自评答对' : c && c.self === false ? '自评未答对' : '未自评' }; }
+      else { const it = ex.items.find(x => x.qid === qid); info = { selected: it ? it.selected : [], status: it ? (it.status === 'correct' ? '回答正确' : it.status === 'blank' ? '未作答' : '回答错误') : '未作答' }; }
+    }
+  } else {
+    const w = store.wrong[qid];
+    if (q.type === 'CASE') info = { text: '（病例分析自评）', status: w && w.mastered ? '曾标为已掌握' : '曾答错，待巩固' };
+    else {
+      const letters = parseLetters(w && w.lastSelected);
+      if (letters.length) info = { selected: letters, status: w && w.mastered ? '曾答错，现标为已掌握' : '曾答错，待巩固' };
+      else info = { selected: [], selectedText: (w && w.lastSelected) || '未记录', status: w && w.mastered ? '曾答错，现标为已掌握' : '曾答错，待巩固' };
+    }
+  }
+  draft = q.type === 'CASE' ? '请帮我梳理这道病例的辨证思路、答题得分点和易混方证鉴别。' : '请讲清正确答案的判断依据、其他选项错在哪里，并给一个简短记忆方法。';
+  openDoubaoAndCopy(buildAiPrompt(q, info, draft));
 }
 
 /* ============================================================
@@ -3774,7 +4009,7 @@ function startExam(){
       id: 'ex_' + Date.now(), qids: picked.map(q => q.id), idx: 0, answers: {}, flags: {},
       startedAt: Date.now(), config: { chapters: [...es.chapters], types: Object.assign({}, es.types), counts: Object.assign({}, es.counts) }
     };
-    save(); closeModal();
+    save(); closeModal(); ui.aiOpen = false;
     go('exam-run');
   };
   if (store.activeExam) {
@@ -3850,6 +4085,7 @@ function examRunHTML(){
       '<button class="btn btn-danger" onclick="requestSubmitExam(false)">交卷</button>' +
     '</div>' +
   '</div>' +
+  navModeHTML() +
   '<div class="exam-layout">' +
     '<div class="practice-main">' +
       '<article class="q-card exam-card">' +
@@ -3859,10 +4095,10 @@ function examRunHTML(){
         '<div class="q-prompt' + ((q.type === 'CASE' || String(q.prompt).indexOf('\n') >= 0) ? ' pre-line' : '') + '">' + esc(q.prompt) + '</div>' + body +
       '</article>' +
       '<div class="q-nav exam-q-nav">' +
-        '<button class="btn btn-soft btn-sm" onclick="examPrev()" ' + (e.idx === 0 ? 'disabled' : '') + '>' + ic('arrowLeft') + '上一题</button>' +
+        '<button class="btn btn-soft btn-sm nav-prev-btn" onclick="examPrev()" ' + (e.idx === 0 ? 'disabled' : '') + '>' + ic('arrowLeft') + '上一题</button>' +
         '<div class="q-nav-btns">' +
           '<button class="btn btn-soft btn-sm flag-btn' + (flagged ? ' on' : '') + '" onclick="examToggleFlag()">' + ic('flag') + (flagged ? '已标记' : '标记待查') + '</button>' +
-          (e.idx < total - 1 ? '<button class="btn btn-primary btn-sm" onclick="examNext()">下一题' + ic('arrowRight') + '</button>' : '<button class="btn btn-danger btn-sm" onclick="requestSubmitExam(false)">' + ic('check') + '交卷</button>') +
+          (e.idx < total - 1 ? '<button class="btn btn-primary btn-sm nav-next-btn" onclick="examNext()">下一题' + ic('arrowRight') + '</button>' : '<button class="btn btn-danger btn-sm nav-next-btn" onclick="requestSubmitExam(false)">' + ic('check') + '交卷</button>') +
         '</div>' +
       '</div>' +
     '</div>' +
@@ -4647,10 +4883,73 @@ function importData(input){
 function confirmClearData(){
   confirmDialog('清空全部学习记录？', '章节进度、错题本、模拟考试记录和今日统计都会被清除，且无法恢复。建议先导出备份。', '确认清空', () => {
     store = blankStore(); save(); overwriteCloudAfterLocalChange();
-    ui.examSetup = null;
+    ui.examSetup = null; ui.aiOpen = false; ui.aiDraft = ''; ui.aiQuick = null;
     closeModal(); render(); toast(auth ? '全部学习记录已清空，正在同步到云端' : '全部学习记录已清空');
   }, true);
 }
+
+/* ============================================================
+   Mobile swipe navigation
+   ============================================================ */
+let swipeState = null;
+function swipeHostFromTarget(t){
+  if (!(t instanceof Element)) return null;
+  if (navMode !== 'swipe' || window.innerWidth >= 1280) return null;
+  if (ui.modalOpen || document.body.classList.contains('ai-open') || document.body.classList.contains('sidebar-open')) return null;
+  if (t.closest('input, textarea, select, [contenteditable="true"], .btn, .my-ans-btn, a, summary')) return null;
+  return t.closest('#qCard, .exam-card');
+}
+function swipeGo(dir){
+  if (ui.routeName === 'practice') {
+    if (dir > 0) { nextPractice(); return; }
+    const s = store.activePractice;
+    if (!s || s.idx <= 0) { toast('已经是第一题'); return; }
+    prevPractice();
+    return;
+  }
+  if (ui.routeName === 'exam-run') {
+    const e = store.activeExam; if (!e) return;
+    if (dir > 0) {
+      if (e.idx >= e.qids.length - 1) { toast('已经是最后一题，请点上方“交卷”'); return; }
+      examNext();
+    } else {
+      if (e.idx <= 0) { toast('已经是第一题'); return; }
+      examPrev();
+    }
+  }
+}
+document.addEventListener('touchstart', e => {
+  swipeState = null;
+  if (e.touches.length !== 1) return;
+  const host = swipeHostFromTarget(e.target);
+  if (!host) return;
+  const p = e.touches[0];
+  swipeState = { id: p.identifier, x: p.clientX, y: p.clientY, time: Date.now(), host, axis: '' };
+}, { passive: true });
+document.addEventListener('touchmove', e => {
+  const st = swipeState; if (!st) return;
+  if (e.touches.length !== 1) { swipeState = null; return; }
+  const p = e.touches[0];
+  const dx = p.clientX - st.x, dy = p.clientY - st.y;
+  if (!st.axis) {
+    if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+    st.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+  }
+  if (st.axis === 'y') swipeState = null;
+}, { passive: true });
+document.addEventListener('touchend', e => {
+  const st = swipeState; swipeState = null;
+  if (!st) return;
+  const p = Array.from(e.changedTouches).find(x => x.identifier === st.id) || e.changedTouches[0];
+  if (!p) return;
+  const dx = p.clientX - st.x, dy = p.clientY - st.y;
+  if (Date.now() - st.time > 1200) return;
+  if (Math.abs(dx) < 56 || Math.abs(dx) <= Math.abs(dy) * 1.4) return;
+  if (!st.host.isConnected) return;
+  if (e.cancelable) e.preventDefault();
+  swipeGo(dx < 0 ? 1 : -1);
+}, { passive: false });
+document.addEventListener('touchcancel', () => { swipeState = null; }, { passive: true });
 
 /* ============================================================
    Global keyboard
@@ -4659,6 +4958,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     if (ui.modalOpen) { closeModal(); return; }
     if (ui.sidebarOpen) { toggleSidebar(false); return; }
+    if (ui.aiOpen && window.innerWidth < 1280 && ui.routeName === 'practice') { setAiOpen(false); return; }
   }
   const t = e.target;
   if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
